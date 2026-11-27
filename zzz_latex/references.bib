@@ -1,17 +1,10 @@
-% ============================================================================
-%  References for the Background chapter (background.tex)
-%  Keys match the \cite{...} commands already in the file.
-%  Bibliographic data taken from the reference list of Le et al. (CAiSE 2026),
-%  the publishers' pages, and the two web sources.
-%  Lines tagged "% VERIFY" have a field (DOI, pages, given name) that you
-%  should double-check on the publisher page before final submission.
-% ============================================================================
+@IEEEtranBSTCTL{IEEEexample:BSTcontrol,
+  CTLdash_repeated_names = "no"
+}
 
-
-% ---------------------------------------------------------------------------
-%  Cited in the prose written so far (chapter intro, Process Mining, PrPA)
-% ---------------------------------------------------------------------------
-
+%%%%%%%%%%%%%%%%%%%%%%
+% process mining basic concepts, prescriptive and kpis
+%%%%%%%%%%%%%%%%%%%%%%
 @inproceedings{le2025balancing,
   author    = {Le, Ngoc-Diem and Buliga, Andrei and Ronzani, Massimiliano and
                Padella, Alessandro and de Leoni, Massimiliano},
@@ -81,7 +74,7 @@
   journal = {Knowledge and Information Systems},
   volume  = {64},
   number  = {2},
-  pages   = {559--587},                       % VERIFY pages
+  pages   = {559--587},
   year    = {2022},
   doi     = {10.1007/s10115-021-01633-w}
 }
@@ -95,6 +88,18 @@
   pages   = {102198},
   year    = {2023},
   doi     = {10.1016/j.is.2023.102198}
+}
+
+@inproceedings{bozorgi2021prescriptive,
+  author    = {Bozorgi, Zahra Dasht and Teinemaa, Irene and Dumas, Marlon and
+               La Rosa, Marcello and Polyvyanyy, Artem},
+  title     = {Prescriptive Process Monitoring for Cost-Aware Cycle Time
+               Reduction},
+  booktitle = {3rd International Conference on Process Mining (ICPM 2021)},
+  pages     = {96--103},
+  year      = {2021},
+  publisher = {IEEE},
+  doi       = {10.1109/ICPM53251.2021.9576853}
 }
 
 @inproceedings{branchi2022,
@@ -132,7 +137,7 @@
   booktitle = {Business Process Management Forum (BPM 2022)},
   series    = {Lecture Notes in Business Information Processing},
   volume    = {458},
-  pages     = {207--223},                     % VERIFY pages
+  pages     = {207--223},
   year      = {2022},
   publisher = {Springer},
   doi       = {10.1007/978-3-031-16171-1_13}
@@ -143,21 +148,10 @@
                and Galanti, Riccardo},
   title     = {Explainable Process Prescriptive Analytics},
   booktitle = {4th International Conference on Process Mining (ICPM 2022)},
-  pages     = {32--39},                        % VERIFY pages
+  pages     = {16--23},
   year      = {2022},
   publisher = {IEEE},
-  doi       = {10.1109/ICPM57379.2022.9980686} % VERIFY doi
-}
-
-@inproceedings{le2025,
-  author    = {Le, Ngoc-Diem and Padella, Alessandro and Vinci, Francesca and
-               De Leoni, Massimiliano},
-  title     = {Leveraging Counterfactuals for Prescriptive Process Analytics},
-  booktitle = {Business Process Management (BPM 2025)},
-  series    = {Lecture Notes in Computer Science},
-  pages     = {200--215},
-  year      = {2025},
-  publisher = {Springer}
+  doi       = {10.1109/ICPM57379.2022.9980535}
 }
 
 @inproceedings{padella2024,
@@ -167,10 +161,12 @@
                Optimization},
   booktitle = {Business Process Management (BPM 2024)},
   series    = {Lecture Notes in Computer Science},
+  volume    = {14940},
   pages     = {345--362},
   year      = {2024},
   publisher = {Springer},
-  address   = {Cham}
+  address   = {Cham},
+  doi       = {10.1007/978-3-031-70396-6_20}
 }
 
 @inproceedings{kubrak2024,
@@ -180,35 +176,23 @@
                Process Monitoring},
   booktitle = {Business Process Management (BPM 2024)},
   series    = {Lecture Notes in Computer Science},
+  volume    = {14940},
   pages     = {403--420},
   year      = {2024},
   publisher = {Springer},
-  address   = {Cham}                           % VERIFY given name "Lana"
+  address   = {Cham},
+  doi       = {10.1007/978-3-031-70396-6_23}
 }
 
 @online{ibm_prescriptive,
   author       = {{IBM}},
   title        = {What Is Prescriptive Analytics?},
   organization = {IBM Think},
-  year         = {2024},                       % VERIFY last-updated year
+  year         = {2024},                      
   url          = {https://www.ibm.com/think/topics/prescriptive-analytics},
-  urldate      = {2026-09-07}
+  urldate      = {2026-09-07},
+  note         = {Accessed: 2026-09-07}
 }
-
-@online{wikipedia_prescriptive,
-  author  = {{Wikipedia contributors}},
-  title   = {Prescriptive Analytics},
-  year    = {2026},
-  url     = {https://en.wikipedia.org/wiki/Prescriptive_analytics},
-  urldate = {2026-09-07},
-  note    = {Weak source for a thesis; prefer \cite{lepenioti2020} where possible}
-}
-
-
-% ---------------------------------------------------------------------------
-%  Recommended stronger source for the analytics taxonomy / prescriptive
-%  analytics definition (use instead of, or alongside, the two web sources)
-% ---------------------------------------------------------------------------
 
 @article{lepenioti2020,
   author  = {Lepenioti, Katerina and Bousdekis, Alexandros and
@@ -222,101 +206,6 @@
 }
 
 
-% ---------------------------------------------------------------------------
-%  Referenced only in section-outline comments so far (add if you keep them)
-% ---------------------------------------------------------------------------
-
-@inproceedings{deleoni2020,
-  author    = {de Leoni, Massimiliano and Dees, Marcus and Reulink, Laurens},
-  title     = {Design and Evaluation of a Process-Aware Recommender System Based
-               on Prescriptive Analytics},
-  booktitle = {2nd International Conference on Process Mining (ICPM 2020)},
-  pages     = {9--16},
-  year      = {2020},
-  publisher = {IEEE},
-  doi       = {10.1109/ICPM49681.2020.00013}
-}
-
-% NOTE: the comment in background.tex labels "Resource allocation ... for global
-% KPI improvement" as \cite{meneghello2024}; that title is actually Padella &
-% de Leoni (BPM 2023) -> use \cite{padella2023}. Meneghello et al. is a
-% different paper (BPM 2024), below.
-
-@inproceedings{padella2023,
-  author    = {Padella, Alessandro and de Leoni, Massimiliano},
-  title     = {Resource Allocation in Recommender Systems for Global {KPI}
-               Improvement},
-  booktitle = {21st International Conference on Business Process Management
-               (BPM 2023)},
-  series    = {Lecture Notes in Computer Science},
-  year      = {2023},
-  publisher = {Springer},
-  doi       = {10.1007/978-3-031-41623-1_15}
-}
-
-@inproceedings{meneghello2024,
-  author    = {Meneghello, Francesca and Middelhuis, Jeroen and Genga, Laura and
-               Bukhsh, Zaharah and Ronzani, Massimiliano and
-               Di Francescomarino, Chiara and Ghidini, Chiara and
-               Dijkman, Remco M.},
-  title     = {Optimizing Resource Allocation Policies in Real-World Business
-               Processes Using Hybrid Process Simulation and Deep Reinforcement
-               Learning},
-  booktitle = {Business Process Management (BPM 2024)},
-  series    = {Lecture Notes in Computer Science},
-  volume    = {14940},
-  pages     = {167--184},
-  year      = {2024},
-  publisher = {Springer}
-}
-
-
-% ---------------------------------------------------------------------------
-%  Optional companions (mentioned in my notes, not strictly required)
-% ---------------------------------------------------------------------------
-
-@inproceedings{bozorgi2021,
-  author    = {Bozorgi, Zahra Dasht and Teinemaa, Irene and Dumas, Marlon and
-               La Rosa, Marcello and Polyvyanyy, Artem},
-  title     = {Prescriptive Process Monitoring for Cost-Aware Cycle Time
-               Reduction},
-  booktitle = {3rd International Conference on Process Mining (ICPM 2021)},
-  pages     = {96--103},
-  year      = {2021},
-  publisher = {IEEE},
-  doi       = {10.1109/ICPM53251.2021.9576853}
-}
-
-@inproceedings{shoush2024,
-  author    = {Shoush, Mahmoud and Dumas, Marlon},
-  title     = {Prescriptive Process Monitoring Under Resource Constraints: A
-               Reinforcement Learning Approach},
-  journal   = {KI - K\"unstliche Intelligenz},
-  year      = {2024},
-  publisher = {Springer},
-  note      = {Reference [36] in Le et al. (CAiSE 2026); VERIFY type/volume}
-}
-
-% Teinemaa et al. outcome-oriented PPM survey -- NOT in Le et al.'s list, use
-% this key if you cite the survey in the Predictive Process Monitoring section.
-@article{teinemaa2019,
-  author  = {Teinemaa, Irene and Dumas, Marlon and La Rosa, Marcello and
-             Maggi, Fabrizio Maria},
-  title   = {Outcome-Oriented Predictive Process Monitoring: Review and
-             Benchmark},
-  journal = {ACM Transactions on Knowledge Discovery from Data},
-  volume  = {13},
-  number  = {2},
-  pages   = {17:1--17:57},
-  year    = {2019},
-  doi     = {10.1145/3301300}
-}
-
-
-% ---------------------------------------------------------------------------
-%  Section: Conflicting KPIs and Multi-Objective Optimization
-% ---------------------------------------------------------------------------
-
 @book{dumas2018,
   author    = {Dumas, Marlon and La Rosa, Marcello and Mendling, Jan and
                Reijers, Hajo A.},
@@ -326,17 +215,6 @@
   publisher = {Springer},
   address   = {Berlin, Heidelberg},
   doi       = {10.1007/978-3-662-56509-4}
-}
-
-@article{marler2004,
-  author  = {Marler, R. Timothy and Arora, Jasbir S.},
-  title   = {Survey of Multi-Objective Optimization Methods for Engineering},
-  journal = {Structural and Multidisciplinary Optimization},
-  volume  = {26},
-  number  = {6},
-  pages   = {369--395},
-  year    = {2004},
-  doi     = {10.1007/s00158-003-0368-6}
 }
 
 @book{pareto1906,
@@ -359,25 +237,6 @@
   publisher = {Kluwer Academic Publishers},
   address   = {Boston, MA},
   doi       = {10.1007/978-1-4615-5563-6}
-}
-
-@book{deb2001,
-  author    = {Deb, Kalyanmoy},
-  title     = {Multi-Objective Optimization Using Evolutionary Algorithms},
-  year      = {2001},
-  publisher = {John Wiley \& Sons},
-  address   = {Chichester}
-}
-
-@online{honegumi,
-  author       = {Baird, Sterling G. and {Honegumi contributors}},
-  title        = {Single-Objective vs.\ Multi-Objective Bayesian Optimization},
-  organization = {Honegumi documentation, v0.3.0},
-  year         = {2024},                       % VERIFY
-  url          = {https://honegumi.readthedocs.io/en/v0.3.0/curriculum/concepts/sobo-vs-mobo/sobo-vs-mobo.html},
-  urldate      = {2026-09-07},
-  note         = {Weak source for a thesis; prefer \cite{miettinen1999} where
-                  possible}
 }
 
 @article{kuby1987,
@@ -404,34 +263,39 @@
   doi     = {10.1016/j.compenvurbsys.2011.12.006}
 }
 
-@article{feng2022spopt,
-  author  = {Feng, Xin and Barcelos, Germano and Gaboardi, James D. and
-             Knaap, Elijah and Wei, Ran and Wolf, Levi J. and
-             Zhao, Qunshan and Rey, Sergio J.},
-  title   = {spopt: A Python Package for Solving Spatial Optimization Problems
-             in {PySAL}},
-  journal = {Journal of Open Source Software},
-  volume  = {7},
-  number  = {74},
-  pages   = {3330},
-  year    = {2022},
-  doi     = {10.21105/joss.03330}
+%%%%%%%%%%%%%%%%%%%%%%
+% catboost
+%%%%%%%%%%%%%%%%%%%%%%
+
+@article{friedman2001,
+  author  = {Friedman, Jerome H.},
+  title   = {Greedy Function Approximation: A Gradient Boosting Machine},
+  journal = {The Annals of Statistics},
+  volume  = {29},
+  number  = {5},
+  pages   = {1189--1232},
+  year    = {2001},
+  doi     = {10.1214/aos/1013203451}
 }
 
+@inproceedings{prokhorenkova2018,
+  author    = {Prokhorenkova, Liudmila and Gusev, Gleb and Vorobev, Aleksandr
+               and Dorogush, Anna Veronika and Gulin, Andrey},
+  title     = {{CatBoost}: Unbiased Boosting with Categorical Features},
+  booktitle = {Advances in Neural Information Processing Systems 31 (NeurIPS)},
+  pages     = {6638--6648},
+  year      = {2018}
+}
 
-% ---------------------------------------------------------------------------
-%  Section: Gradient Boosting and CatBoost
-% ---------------------------------------------------------------------------
-
-@article{morgan1963,
-  author  = {Morgan, James N. and Sonquist, John A.},
-  title   = {Problems in the Analysis of Survey Data, and a Proposal},
-  journal = {Journal of the American Statistical Association},
-  volume  = {58},
-  number  = {302},
-  pages   = {415--434},
-  year    = {1963},
-  doi     = {10.1080/01621459.1963.10500855}
+@misc{dorogush2018,
+  author        = {Dorogush, Anna Veronika and Ershov, Vasily and Gulin, Andrey},
+  title         = {{CatBoost}: Gradient Boosting with Categorical Features
+                   Support},
+  year          = {2018},
+  howpublished  = {arXiv:1810.11363},
+  eprint        = {1810.11363},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
 }
 
 @book{breiman1984,
@@ -464,26 +328,6 @@
   address   = {New York},
   year      = {2009},
   doi       = {10.1007/978-0-387-84858-7}
-}
-
-@article{friedman2001,
-  author  = {Friedman, Jerome H.},
-  title   = {Greedy Function Approximation: A Gradient Boosting Machine},
-  journal = {The Annals of Statistics},
-  volume  = {29},
-  number  = {5},
-  pages   = {1189--1232},
-  year    = {2001},
-  doi     = {10.1214/aos/1013203451}
-}
-
-@inproceedings{prokhorenkova2018,
-  author    = {Prokhorenkova, Liudmila and Gusev, Gleb and Vorobev, Aleksandr
-               and Dorogush, Anna Veronika and Gulin, Andrey},
-  title     = {{CatBoost}: Unbiased Boosting with Categorical Features},
-  booktitle = {Advances in Neural Information Processing Systems 31 (NeurIPS)},
-  pages     = {6638--6648},
-  year      = {2018}
 }
 
 @article{breiman1996,
@@ -554,25 +398,6 @@
   doi     = {10.1006/jcss.1997.1504}
 }
 
-@inproceedings{mason2000,
-  author    = {Mason, Llew and Baxter, Jonathan and Bartlett, Peter and
-               Frean, Marcus},
-  title     = {Boosting Algorithms as Gradient Descent},
-  booktitle = {Advances in Neural Information Processing Systems 12 (NIPS)},
-  pages     = {512--518},
-  publisher = {MIT Press},
-  year      = {2000}
-}
-
-@inproceedings{ibragimov2019,
-  author    = {Ibragimov, Bulat and Gusev, Gleb},
-  title     = {Minimal Variance Sampling in Stochastic Gradient Boosting},
-  booktitle = {Advances in Neural Information Processing Systems 32
-               (NeurIPS)},
-  pages     = {15087--15097},
-  year      = {2019}
-}
-
 @article{friedman2000,
   author  = {Friedman, Jerome and Hastie, Trevor and Tibshirani, Robert},
   title   = {Additive Logistic Regression: A Statistical View of Boosting},
@@ -584,14 +409,42 @@
   doi     = {10.1214/aos/1016218223}
 }
 
-@misc{dorogush2018,
-  author        = {Dorogush, Anna Veronika and Ershov, Vasily and Gulin, Andrey},
-  title         = {{CatBoost}: Gradient Boosting with Categorical Features
-                   Support},
-  year          = {2018},
-  eprint        = {1810.11363},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.LG}
+@inproceedings{ibragimov2019,
+  author    = {Ibragimov, Bulat and Gusev, Gleb},
+  title     = {Minimal Variance Sampling in Stochastic Gradient Boosting},
+  booktitle = {Advances in Neural Information Processing Systems 32
+               (NeurIPS)},
+  pages     = {15087--15097},
+  year      = {2019}
+}
+
+@article{friedman2002,
+  author  = {Friedman, Jerome H.},
+  title   = {Stochastic Gradient Boosting},
+  journal = {Computational Statistics \& Data Analysis},
+  volume  = {38},
+  number  = {4},
+  pages   = {367--378},
+  year    = {2002},
+  doi     = {10.1016/S0167-9473(01)00065-2}
+}
+
+@inproceedings{malinin2021,
+  author    = {Malinin, Andrey and Prokhorenkova, Liudmila and Ustimenko,
+               Aleksei},
+  title     = {Uncertainty in Gradient Boosting via Ensembles},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021}
+}
+
+@inproceedings{chen2016,
+  author    = {Chen, Tianqi and Guestrin, Carlos},
+  title     = {{XGBoost}: A Scalable Tree Boosting System},
+  booktitle = {Proceedings of the 22nd ACM SIGKDD International Conference on
+               Knowledge Discovery and Data Mining (KDD)},
+  pages     = {785--794},
+  year      = {2016},
+  doi       = {10.1145/2939672.2939785}
 }
 
 @article{rubin1981,
@@ -605,14 +458,12 @@
   doi     = {10.1214/aos/1176345338}
 }
 
-@inproceedings{chen2016,
-  author    = {Chen, Tianqi and Guestrin, Carlos},
-  title     = {{XGBoost}: A Scalable Tree Boosting System},
-  booktitle = {Proceedings of the 22nd ACM SIGKDD International Conference on
-               Knowledge Discovery and Data Mining (KDD)},
-  pages     = {785--794},
-  year      = {2016},
-  doi       = {10.1145/2939672.2939785}
+@misc{catboostdocs,
+  author       = {{CatBoost developers}},
+  title        = {{CatBoost} Documentation: Training Parameters},
+  howpublished = {\url{https://catboost.ai/docs/en/references/training-parameters/common}},
+  note         = {Accessed: 2026-10-02},
+  year         = {2026}
 }
 
 @misc{catboostbootstrap,
@@ -623,17 +474,86 @@
   year         = {2026}
 }
 
-@misc{catboostdocs,
-  author       = {{CatBoost developers}},
-  title        = {{CatBoost} Documentation: Training Parameters},
-  howpublished = {\url{https://catboost.ai/docs/en/references/training-parameters/common}},
-  note         = {Accessed: 2026-10-02},
-  year         = {2026}
+
+%%%%%%%%%%%%%%%%%%%%%%
+% uncertainty
+%%%%%%%%%%%%%%%%%%%%%%
+
+@phdthesis{gal2016,
+  author = {Gal, Yarin},
+  title  = {Uncertainty in Deep Learning},
+  school = {University of Cambridge},
+  year   = {2016}
 }
 
-% ---------------------------------------------------------------------------
-%  Section: Business Process Simulation
-% ---------------------------------------------------------------------------
+@article{hullermeier2021,
+  author  = {H{\"u}llermeier, Eyke and Waegeman, Willem},
+  title   = {Aleatoric and Epistemic Uncertainty in Machine Learning: An Introduction to Concepts and Methods},
+  journal = {Machine Learning},
+  volume  = {110}, number = {3}, pages = {457--506}, year = {2021},
+  doi     = {10.1007/s10994-021-05946-3}
+}
+
+
+@inproceedings{ustimenko2021sglb,
+  author    = {Ustimenko, Aleksei and Prokhorenkova, Liudmila},
+  title     = {{SGLB}: Stochastic Gradient Langevin Boosting},
+  booktitle = {Proceedings of the 38th International Conference on Machine
+               Learning (ICML)},
+  series    = {PMLR},
+  volume    = {139},
+  pages     = {10487--10496},
+  year      = {2021}
+}
+
+@inproceedings{duan2020ngboost,
+  author    = {Duan, Tony and Avati, Anand and Ding, Daisy Yi and Thai, Khanh K. and Basu, Sanjay and Ng, Andrew Y. and Schuler, Alejandro},
+  title     = {{NGBoost}: Natural Gradient Boosting for Probabilistic Prediction},
+  booktitle = {Proceedings of the 37th International Conference on Machine Learning (ICML)},
+  series    = {PMLR}, volume = {119}, pages = {2690--2700}, year = {2020}
+}
+
+
+@inproceedings{depeweg2018,
+  author    = {Depeweg, Stefan and Hern{\'a}ndez-Lobato, Jos{\'e} Miguel and Doshi-Velez, Finale and Udluft, Steffen},
+  title     = {Decomposition of Uncertainty in {Bayesian} Deep Learning for Efficient and Risk-Sensitive Learning},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  series    = {PMLR}, volume = {80}, pages = {1184--1193}, year = {2018}
+}
+
+@inproceedings{guo2017,
+  author    = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
+  title     = {On Calibration of Modern Neural Networks},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning (ICML)},
+  series    = {PMLR}, volume = {70}, pages = {1321--1330}, year = {2017}
+}
+
+@inproceedings{naeini2015,
+  author    = {Naeini, Mahdi Pakdaman and Cooper, Gregory F. and Hauskrecht, Milos},
+  title     = {Obtaining Well Calibrated Probabilities Using {Bayesian} Binning},
+  booktitle = {Proceedings of the 29th {AAAI} Conference on Artificial Intelligence},
+  pages     = {2901--2907}, year = {2015}
+}
+
+@inproceedings{kuleshov2018,
+  author    = {Kuleshov, Volodymyr and Fenner, Nathan and Ermon, Stefano},
+  title     = {Accurate Uncertainties for Deep Learning Using Calibrated Regression},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  series    = {PMLR}, volume = {80}, pages = {2796--2804}, year = {2018}
+}
+
+@article{levi2022,
+  author  = {Levi, Dan and Gispan, Liran and Giladi, Niv and Fetaya, Ethan},
+  title   = {Evaluating and Calibrating Uncertainty Prediction in Regression Tasks},
+  journal = {Sensors},
+  volume  = {22}, number = {15}, pages = {5540}, year = {2022},
+  doi     = {10.3390/s22155540}
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%
+% simulation
+%%%%%%%%%%%%%%%%%%%%%%
 
 @incollection{vanderaalst2015simulation,
   author    = {van der Aalst, Wil M. P.},
@@ -717,165 +637,11 @@
   url       = {https://www.math.unipd.it/~deleoni/documenti/V_P_A_dL@ICSOCW25.pdf}
 }
 
-% ---------------------------------------------------------------------------
-%  Section: Predictive Uncertainty Quantification
-% ---------------------------------------------------------------------------
 
-@phdthesis{gal2016,
-  author  = {Gal, Yarin},
-  title   = {Uncertainty in Deep Learning},
-  school  = {University of Cambridge},
-  year    = {2016}
-}
 
-@article{hullermeier2021,
-  author  = {H{\"u}llermeier, Eyke and Waegeman, Willem},
-  title   = {Aleatoric and Epistemic Uncertainty in Machine Learning: An
-             Introduction to Concepts and Methods},
-  journal = {Machine Learning},
-  volume  = {110},
-  number  = {3},
-  pages   = {457--506},
-  year    = {2021},
-  doi     = {10.1007/s10994-021-05946-3}
-}
-
-@inproceedings{malinin2021,
-  author    = {Malinin, Andrey and Prokhorenkova, Liudmila and Ustimenko,
-               Aleksei},
-  title     = {Uncertainty in Gradient Boosting via Ensembles},
-  booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2021}
-}
-
-@inproceedings{ustimenko2021sglb,
-  author    = {Ustimenko, Aleksei and Prokhorenkova, Liudmila},
-  title     = {{SGLB}: Stochastic Gradient Langevin Boosting},
-  booktitle = {Proceedings of the 38th International Conference on Machine
-               Learning (ICML)},
-  series    = {PMLR},
-  volume    = {139},
-  pages     = {10487--10496},
-  year      = {2021}
-}
-
-@inproceedings{duan2020ngboost,
-  author    = {Duan, Tony and Avati, Anand and Ding, Daisy Yi and
-               Thai, Khanh K. and Basu, Sanjay and Ng, Andrew Y. and
-               Schuler, Alejandro},
-  title     = {{NGBoost}: Natural Gradient Boosting for Probabilistic
-               Prediction},
-  booktitle = {Proceedings of the 37th International Conference on Machine
-               Learning (ICML)},
-  series    = {PMLR},
-  volume    = {119},
-  pages     = {2690--2700},
-  year      = {2020}
-}
-
-@article{friedman2002,
-  author  = {Friedman, Jerome H.},
-  title   = {Stochastic Gradient Boosting},
-  journal = {Computational Statistics \& Data Analysis},
-  volume  = {38},
-  number  = {4},
-  pages   = {367--378},
-  year    = {2002},
-  doi     = {10.1016/S0167-9473(01)00065-2}
-}
-
-@inproceedings{lakshminarayanan2017,
-  author    = {Lakshminarayanan, Balaji and Pritzel, Alexander and
-               Blundell, Charles},
-  title     = {Simple and Scalable Predictive Uncertainty Estimation Using
-               Deep Ensembles},
-  booktitle = {Advances in Neural Information Processing Systems 30 (NeurIPS)},
-  pages     = {6402--6413},
-  year      = {2017}
-}
-
-@inproceedings{depeweg2018,
-  author    = {Depeweg, Stefan and Hern{\'a}ndez-Lobato, Jos{\'e} Miguel and
-               Doshi-Velez, Finale and Udluft, Steffen},
-  title     = {Decomposition of Uncertainty in {Bayesian} Deep Learning for
-               Efficient and Risk-Sensitive Learning},
-  booktitle = {Proceedings of the 35th International Conference on Machine
-               Learning (ICML)},
-  series    = {PMLR},
-  volume    = {80},
-  pages     = {1184--1193},
-  year      = {2018}
-}
-
-@article{gneiting2007,
-  author  = {Gneiting, Tilmann and Raftery, Adrian E.},
-  title   = {Strictly Proper Scoring Rules, Prediction, and Estimation},
-  journal = {Journal of the American Statistical Association},
-  volume  = {102},
-  number  = {477},
-  pages   = {359--378},
-  year    = {2007},
-  doi     = {10.1198/016214506000001437}
-}
-
-@inproceedings{guo2017,
-  author    = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger,
-               Kilian Q.},
-  title     = {On Calibration of Modern Neural Networks},
-  booktitle = {Proceedings of the 34th International Conference on Machine
-               Learning (ICML)},
-  series    = {PMLR},
-  volume    = {70},
-  pages     = {1321--1330},
-  year      = {2017}
-}
-
-@inproceedings{naeini2015,
-  author    = {Naeini, Mahdi Pakdaman and Cooper, Gregory F. and
-               Hauskrecht, Milos},
-  title     = {Obtaining Well Calibrated Probabilities Using {Bayesian}
-               Binning},
-  booktitle = {Proceedings of the 29th {AAAI} Conference on Artificial
-               Intelligence},
-  pages     = {2901--2907},                                   % VERIFY pages
-  year      = {2015}
-}
-
-@inproceedings{kuleshov2018,
-  author    = {Kuleshov, Volodymyr and Fenner, Nathan and Ermon, Stefano},
-  title     = {Accurate Uncertainties for Deep Learning Using Calibrated
-               Regression},
-  booktitle = {Proceedings of the 35th International Conference on Machine
-               Learning (ICML)},
-  series    = {PMLR},
-  volume    = {80},
-  pages     = {2796--2804},
-  year      = {2018}
-}
-
-@article{levi2022,
-  author  = {Levi, Dan and Gispan, Liran and Giladi, Niv and Fetaya, Ethan},
-  title   = {Evaluating and Calibrating Uncertainty Prediction in Regression
-             Tasks},
-  journal = {Sensors},
-  volume  = {22},
-  number  = {15},
-  pages   = {5540},
-  year    = {2022},
-  doi     = {10.3390/s22155540}
-}
-
-@article{angelopoulos2023,
-  author  = {Angelopoulos, Anastasios N. and Bates, Stephen},
-  title   = {Conformal Prediction: A Gentle Introduction},
-  journal = {Foundations and Trends in Machine Learning},
-  volume  = {16},
-  number  = {4},
-  pages   = {494--591},
-  year    = {2023},
-  doi     = {10.1561/2200000101}
-}
-
+%%%%%%%%%%%%%%%%%%%%%%
+% methodology
+%%%%%%%%%%%%%%%%%%%%%%
 % --- Methodology: confidence filter ---
 @book{gelman2013,
   author    = {Gelman, Andrew and Carlin, John B. and Stern, Hal S. and
@@ -891,16 +657,18 @@
 % --- Evaluation: case studies ---
 @misc{bpic2012,
   author       = {van Dongen, Boudewijn},
-  title        = {{BPI} Challenge 2012},
+  title        = {{BPI Challenge} 2012},
   year         = {2012},
+  howpublished = {4TU.ResearchData},
   publisher    = {4TU.ResearchData},
   doi          = {10.4121/uuid:3926db30-f712-4394-aebc-75976070e91f}
 }
 
 @misc{bpic2017,
   author       = {van Dongen, Boudewijn},
-  title        = {{BPI} Challenge 2017},
+  title        = {{BPI Challenge} 2017},
   year         = {2017},
+  howpublished = {4TU.ResearchData},
   publisher    = {4TU.ResearchData},
   doi          = {10.4121/uuid:5f3067df-f10b-45da-b98b-86ae4c7a310b}
 }
@@ -928,4 +696,31 @@
   pages     = {2623--2631},
   year      = {2019},
   doi       = {10.1145/3292500.3330701}
+}
+
+% --- Results: limitations ---
+@misc{demoor2025simbanksimulationsolutionprescriptive,
+  title         = {{SimBank}: from Simulation to Solution in Prescriptive
+                   Process Monitoring},
+  author        = {De Moor, Jakob and Weytjens, Hans and De Smedt, Johannes and
+                   De Weerdt, Jochen},
+  year          = {2025},
+  howpublished  = {arXiv:2506.14772},
+  eprint        = {2506.14772},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.DB},
+  url           = {https://arxiv.org/abs/2506.14772}
+}
+
+@article{galanti2023,
+  author  = {Galanti, Riccardo and de Leoni, Massimiliano and Monaro, Merylin and
+             Navarin, Nicol{\`o} and Marazzi, Alan and Di Stasi, Brigida and
+             Maldera, St{\'e}phanie},
+  title   = {An Explainable Decision Support System for Predictive Process
+             Analytics},
+  journal = {Engineering Applications of Artificial Intelligence},
+  volume  = {120},
+  pages   = {105904},
+  year    = {2023},
+  doi     = {10.1016/j.engappai.2023.105904}
 }

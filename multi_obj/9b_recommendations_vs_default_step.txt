@@ -1,0 +1,123 @@
+====================================================================================================
+BAC: 2293 recommended points, 1871 running cases
+
+1. Is the recommendation what the case does anyway?
+   default (all 10 baseline runs take the recommended activity next):  59.0% of the points
+   new, taken by some baseline runs:  23.8%; by none:  17.2%
+   recommended activity = the one the real case did next:  69.9% of the points
+   training log, after the window of the prefix: the most frequent next activity has a median share of  98.4%; the recommended one  98.4%
+
+2. Estimates and precision by kind of recommendation
+   all                2293 points in  1871 cases | median |estimated change|: outcome   0.43 pp, time   0.81 %
+      outcome: point P  54.5, cases P  56.2 R  90.7   time: point P  56.7, cases P  58.4 R  84.0   both: point P  34.7, cases P  35.3 R  64.7
+   default            1353 points in  1353 cases | median |estimated change|: outcome   0.29 pp, time   0.29 %
+      outcome: point P  53.4, cases P  53.4 R  94.8   time: point P  46.5, cases P  46.5 R  75.5   both: point P  30.9, cases P  30.9 R  74.1
+   new                 940 points in   619 cases | median |estimated change|: outcome   1.40 pp, time   1.80 %
+      outcome: point P  56.7, cases P  62.7 R  76.3   time: point P  71.5, cases P  74.2 R  95.0   both: point P  43.5, cases P  46.4 R  51.7
+   new, never taken    395 points in   307 cases | median |estimated change|: outcome   2.39 pp, time   0.81 %
+      outcome: point P  56.3, cases P  61.6 R  53.3   time: point P  68.6, cases P  70.5 R  95.8   both: point P  40.6, cases P  44.4 R  44.4
+
+3. Where do the running cases stand when the recommendation is asked?
+   mean wait before the next event:  0.30 days over the training events,  0.46 days after the windows of the running prefixes (100.0% of the prefixes have a window seen in training)
+   share of the most frequent next activity:  86.2% over the training events,  89.9% after the windows of the running prefixes
+   most common last activities of the running prefixes: Pending Request for Reservation Closure 33.8%; Service closure Request with network responsibility 16.3%; Request created 14.3%; Authorization Requested 13.4%
+   most common (last activity of the prefix -> recommended activity) pairs:
+     Pending Request for Reservation Closure -> Pending Liquidation Request: 633 points, default  95.1%, training share of the recommended activity after the window  99.4%
+     Request created -> Service closure Request with BO responsibility: 250 points, default   0.0%, training share of the recommended activity after the window   8.0%
+     Authorization Requested -> Service closure Request with BO responsibility: 248 points, default  80.2%, training share of the recommended activity after the window  98.3%
+     Request created -> Evaluating Request (NO registered letter): 244 points, default   2.5%, training share of the recommended activity after the window  37.9%
+     Evaluating Request (NO registered letter) -> Service closure Request with network responsibility: 202 points, default  98.5%, training share of the recommended activity after the window  99.9%
+     Service closure Request with network responsibility -> Service closure Request with BO responsibility: 144 points, default  97.9%, training share of the recommended activity after the window  99.6%
+
+====================================================================================================
+BPI12: 978 recommended points, 601 running cases
+
+1. Is the recommendation what the case does anyway?
+   default (all 10 baseline runs take the recommended activity next):   0.1% of the points
+   new, taken by some baseline runs:  72.1%; by none:  27.8%
+   recommended activity = the one the real case did next:  27.7% of the points
+   training log, after the window of the prefix: the most frequent next activity has a median share of  54.3%; the recommended one  47.3%
+
+2. Estimates and precision by kind of recommendation
+   all                 978 points in   601 cases | median |estimated change|: outcome  21.57 pp, time   8.25 %
+      outcome: point P  81.0, cases P  81.0 R  99.8   time: point P  76.2, cases P  77.8 R  98.5   both: point P  60.3, cases P  60.7 R  95.8
+   default               1 points in     1 cases | median |estimated change|: outcome   0.02 pp, time   2.73 %
+      outcome: point P   nan, cases P   nan R   nan   time: point P 100.0, cases P 100.0 R 100.0   both: point P   nan, cases P   nan R   nan
+   new                 977 points in   600 cases | median |estimated change|: outcome  21.58 pp, time   8.25 %
+      outcome: point P  81.0, cases P  81.0 R  99.8   time: point P  76.2, cases P  77.8 R  98.5   both: point P  60.3, cases P  60.7 R  95.8
+   new, never taken    272 points in   163 cases | median |estimated change|: outcome  45.13 pp, time  16.70 %
+      outcome: point P  66.7, cases P  65.6 R 100.0   time: point P  87.6, cases P  82.2 R  94.9   both: point P  50.0, cases P  50.0 R  50.0
+
+3. Where do the running cases stand when the recommendation is asked?
+   mean wait before the next event:  1.45 days over the training events,  8.94 days after the windows of the running prefixes (100.0% of the prefixes have a window seen in training)
+   share of the most frequent next activity:  92.0% over the training events,  55.3% after the windows of the running prefixes
+   most common last activities of the running prefixes: O_SENT 80.9%; O_SENT_BACK 15.4%; A_PREACCEPTED 3.5%; A_PARTLYSUBMITTED 0.2%
+   most common (last activity of the prefix -> recommended activity) pairs:
+     O_SENT -> O_SENT_BACK: 504 points, default   0.0%, training share of the recommended activity after the window  51.6%
+     O_SENT -> A_DECLINED: 208 points, default   0.0%, training share of the recommended activity after the window   1.1%
+     O_SENT_BACK -> O_CANCELLED: 100 points, default   0.0%, training share of the recommended activity after the window   9.6%
+     O_SENT_BACK -> A_DECLINED: 91 points, default   0.0%, training share of the recommended activity after the window  22.5%
+     O_SENT_BACK -> A_CANCELLED: 61 points, default   0.0%, training share of the recommended activity after the window   4.0%
+     O_SENT -> A_CANCELLED: 9 points, default   0.0%, training share of the recommended activity after the window  12.1%
+
+====================================================================================================
+bpi17_before: 1436 recommended points, 1168 running cases
+
+1. Is the recommendation what the case does anyway?
+   default (all 10 baseline runs take the recommended activity next):   3.3% of the points
+   new, taken by some baseline runs:  91.0%; by none:   5.6%
+   recommended activity = the one the real case did next:  32.8% of the points
+   training log, after the window of the prefix: the most frequent next activity has a median share of  62.5%; the recommended one  62.5%
+
+2. Estimates and precision by kind of recommendation
+   all                1436 points in  1168 cases | median |estimated change|: outcome  20.09 pp, time  17.62 %
+      outcome: point P  77.6, cases P  79.6 R  98.2   time: point P  77.0, cases P  81.7 R  99.3   both: point P  63.6, cases P  66.6 R  97.2
+   default              48 points in    45 cases | median |estimated change|: outcome   0.00 pp, time   0.25 %
+      outcome: point P  37.5, cases P  38.5 R  22.7   time: point P  42.6, cases P  43.2 R  95.0   both: point P   0.0, cases P   0.0 R   0.0
+   new                1388 points in  1125 cases | median |estimated change|: outcome  20.22 pp, time  17.68 %
+      outcome: point P  78.1, cases P  80.1 R 100.0   time: point P  78.2, cases P  83.1 R  99.4   both: point P  64.4, cases P  67.3 R  98.5
+   new, never taken     81 points in    68 cases | median |estimated change|: outcome  50.00 pp, time  38.28 %
+      outcome: point P  71.0, cases P  71.4 R 100.0   time: point P  73.0, cases P  74.6 R  90.4   both: point P  54.2, cases P  54.5 R  70.6
+
+3. Where do the running cases stand when the recommendation is asked?
+   mean wait before the next event:  1.58 days over the training events, 10.28 days after the windows of the running prefixes (100.0% of the prefixes have a window seen in training)
+   share of the most frequent next activity:  86.0% over the training events,  64.9% after the windows of the running prefixes
+   most common last activities of the running prefixes: A_Complete 70.7%; A_Incomplete 9.2%; O_Sent (mail and online) 7.2%; A_Concept 6.7%
+   most common (last activity of the prefix -> recommended activity) pairs:
+     A_Complete -> A_Validating: 952 points, default   1.4%, training share of the recommended activity after the window  60.8%
+     A_Incomplete -> A_Validating: 138 points, default   1.4%, training share of the recommended activity after the window  71.2%
+     O_Sent (mail and online) -> A_Validating: 93 points, default   0.0%, training share of the recommended activity after the window  53.9%
+     A_Concept -> A_Accepted: 31 points, default 100.0%, training share of the recommended activity after the window 100.0%
+     O_Returned -> A_Denied: 29 points, default   0.0%, training share of the recommended activity after the window  12.4%
+     O_Returned -> A_Incomplete: 24 points, default   0.0%, training share of the recommended activity after the window  61.2%
+
+====================================================================================================
+bpi17_after: 2345 recommended points, 1799 running cases
+
+1. Is the recommendation what the case does anyway?
+   default (all 10 baseline runs take the recommended activity next):   1.1% of the points
+   new, taken by some baseline runs:  83.1%; by none:  15.9%
+   recommended activity = the one the real case did next:  34.0% of the points
+   training log, after the window of the prefix: the most frequent next activity has a median share of  63.6%; the recommended one  63.6%
+
+2. Estimates and precision by kind of recommendation
+   all                2345 points in  1799 cases | median |estimated change|: outcome  16.64 pp, time   5.75 %
+      outcome: point P  69.0, cases P  69.2 R  99.6   time: point P  69.7, cases P  78.8 R  97.9   both: point P  56.4, cases P  56.4 R  97.4
+   default              25 points in    25 cases | median |estimated change|: outcome   2.49 pp, time   0.35 %
+      outcome: point P  29.4, cases P  29.4 R  55.6   time: point P  44.0, cases P  44.0 R 100.0   both: point P  11.8, cases P  11.8 R  50.0
+   new                2320 points in  1782 cases | median |estimated change|: outcome  16.66 pp, time   5.75 %
+      outcome: point P  69.3, cases P  69.6 R  99.9   time: point P  70.0, cases P  79.1 R  97.9   both: point P  56.9, cases P  56.9 R  97.6
+   new, never taken    372 points in   336 cases | median |estimated change|: outcome  71.43 pp, time  11.54 %
+      outcome: point P  65.4, cases P  65.4 R 100.0   time: point P  62.7, cases P  64.0 R  95.8   both: point P  80.0, cases P  80.0 R  40.0
+
+3. Where do the running cases stand when the recommendation is asked?
+   mean wait before the next event:  1.64 days over the training events,  9.72 days after the windows of the running prefixes (99.8% of the prefixes have a window seen in training)
+   share of the most frequent next activity:  84.8% over the training events,  63.1% after the windows of the running prefixes
+   most common last activities of the running prefixes: A_Complete 62.9%; A_Incomplete 19.0%; O_Sent (mail and online) 7.9%; O_Returned 2.4%
+   most common (last activity of the prefix -> recommended activity) pairs:
+     A_Complete -> A_Validating: 1158 points, default   0.7%, training share of the recommended activity after the window  62.4%
+     A_Incomplete -> A_Validating: 344 points, default   0.6%, training share of the recommended activity after the window  58.7%
+     A_Incomplete -> A_Cancelled: 297 points, default   0.0%, training share of the recommended activity after the window   3.0%
+     O_Sent (mail and online) -> A_Validating: 143 points, default   0.7%, training share of the recommended activity after the window  59.8%
+     A_Validating -> A_Incomplete: 39 points, default   0.0%, training share of the recommended activity after the window  50.1%
+     A_Incomplete -> A_Denied: 38 points, default   0.0%, training share of the recommended activity after the window   2.9%

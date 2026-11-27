@@ -1416,9 +1416,9 @@
   no recommendation (positive = shorter); time won, how often $C$ finishes first ($0.5$ = no effect).
 \end{frame}
 
-% 2x2 table of 9_prediction_vs_simulation_agreement.txt (sections 1-3): #1 title, #2 est. yes & sim. yes,
-% #3 est. yes & sim. no, #4 est. no & sim. yes, #5 est. no & sim. no
-\newcommand{\agreementtable}[5]{%
+% 2x2 table of 9_prediction_vs_simulation_agreement.txt (sections 1-3): #1 title, #2 est. yes & sim. yes (TP),
+% #3 est. yes & sim. no (FP), #4 est. no & sim. yes (FN), #5 est. no & sim. no (TN), #6 precision, #7 recall
+\newcommand{\agreementtable}[7]{%
   \begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\centering
     \textbf{#1}\par\vspace{1pt}
     \setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{1pt}\setlength{\tabcolsep}{4pt}
@@ -1429,8 +1429,34 @@
       est.\ yes & #2 & #3 \\
       est.\ no  & #4 & #5 \\
       \bottomrule
-    \end{tabular}
+    \end{tabular}\par\vspace{1pt}
+    {\scriptsize precision #6 \quad recall #7}
   \end{minipage}}
+
+\begin{frame}{Reading the Tables: Precision and Recall}
+  \footnotesize
+  Each $2 \times 2$ table compares, point by point, what the predictive models \emph{estimate} with what the
+  \emph{simulation} shows. Positive = the point improves (or, in the last table, is good); the simulation plays the
+  role of the ground truth.
+  \begin{center}\setlength{\tabcolsep}{6pt}\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{1pt}
+  \begin{tabular}{lll}
+    \toprule
+     & sim.\ yes & sim.\ no \\
+    \midrule
+    est.\ yes & \textbf{TP}: recommended, and it improves & \textbf{FP}: recommended, but it does not improve \\
+    est.\ no  & \textbf{FN}: discarded, but it would improve & \textbf{TN}: discarded, and it would not improve \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item \textbf{Precision} $= \dfrac{TP}{TP + FP}$: of the points the models estimate to improve, the share that
+      really improves in the simulation. Low precision = many recommended actions that bring no improvement.
+    \item \textbf{Recall} $= \dfrac{TP}{TP + FN}$: of the points that really improve in the simulation, the share that
+      the models catch. Low recall = improvements that the models miss.
+    \item Both should be \textbf{close to 1}. Example, BAC outcome: precision $= 1013 / (1013 + 865) = 0.54$,
+      recall $= 1013 / (1013 + 212) = 0.83$.
+  \end{itemize}
+\end{frame}
 
 % === BEGIN 9 agreement slides (generated from 9_prediction_vs_simulation_agreement.csv: rerun 9_slides_from_csv_v2.py or edit the numbers by hand) ===
 
@@ -1438,13 +1464,16 @@
   \footnotesize
   2293 recommended points in 1871 prefixes. Rows: the models estimate an improvement; columns: the
   simulation shows it (mean over the 10 runs).
-  \par\vspace{0.3cm}\noindent
-  \agreementtable{Outcome}{1013}{865}{212}{203}\hfill
-  \agreementtable{Remaining time}{985}{723}{267}{318}\hfill
-  \agreementtable{At least one KPI}{1718}{566}{3}{6}
-  \par\vspace{0.5cm}\noindent\hspace*{\fill}%
-  \agreementtable{Both KPIs}{457}{845}{299}{692}\hspace{0.08\textwidth}%
-  \agreementtable{Good points ($x = 5$, $y = 10$)}{355}{153}{870}{915}\hspace*{\fill}
+  \par\vspace{0.15cm}\noindent
+  \agreementtable{Outcome}{1013}{865}{212}{203}{0.54}{0.83}\hfill
+  \agreementtable{Remaining time}{985}{723}{267}{318}{0.58}{0.79}\hfill
+  \agreementtable{At least one KPI}{1718}{566}{3}{6}{0.75}{1.00}
+  \par\vspace{0.25cm}\noindent\hspace*{\fill}%
+  \agreementtable{Both KPIs}{457}{845}{299}{692}{0.35}{0.60}\hspace{0.08\textwidth}%
+  \agreementtable{Good points ($x = 5$, $y = 10$)}{355}{153}{870}{915}{0.70}{0.29}\hspace*{\fill}
+  \par\vspace{0.25cm}
+  {\scriptsize \textbf{Precision} $= TP/(TP+FP)$: how many of the estimated improvements are real.
+  \textbf{Recall} $= TP/(TP+FN)$: how many of the real improvements are caught. Both should be close to 1.}
 \end{frame}
 
 \begin{frame}{Estimated vs.\ Simulated (BAC): Summary}
@@ -1502,13 +1531,16 @@
   \footnotesize
   978 recommended points in 601 prefixes. Rows: the models estimate an improvement; columns: the
   simulation shows it (mean over the 10 runs).
-  \par\vspace{0.3cm}\noindent
-  \agreementtable{Outcome}{490}{115}{1}{372}\hfill
-  \agreementtable{Remaining time}{635}{198}{27}{118}\hfill
-  \agreementtable{At least one KPI}{831}{116}{13}{18}
-  \par\vspace{0.5cm}\noindent\hspace*{\fill}%
-  \agreementtable{Both KPIs}{296}{195}{13}{474}\hspace{0.08\textwidth}%
-  \agreementtable{Good points ($x = 5$, $y = 10$)}{377}{124}{20}{457}\hspace*{\fill}
+  \par\vspace{0.15cm}\noindent
+  \agreementtable{Outcome}{490}{115}{1}{372}{0.81}{1.00}\hfill
+  \agreementtable{Remaining time}{635}{198}{27}{118}{0.76}{0.96}\hfill
+  \agreementtable{At least one KPI}{831}{116}{13}{18}{0.88}{0.98}
+  \par\vspace{0.25cm}\noindent\hspace*{\fill}%
+  \agreementtable{Both KPIs}{296}{195}{13}{474}{0.60}{0.96}\hspace{0.08\textwidth}%
+  \agreementtable{Good points ($x = 5$, $y = 10$)}{377}{124}{20}{457}{0.75}{0.95}\hspace*{\fill}
+  \par\vspace{0.25cm}
+  {\scriptsize \textbf{Precision} $= TP/(TP+FP)$: how many of the estimated improvements are real.
+  \textbf{Recall} $= TP/(TP+FN)$: how many of the real improvements are caught. Both should be close to 1.}
 \end{frame}
 
 \begin{frame}{Estimated vs.\ Simulated (BPI12): Summary}
@@ -1566,13 +1598,16 @@
   \footnotesize
   1436 recommended points in 1168 prefixes. Rows: the models estimate an improvement; columns: the
   simulation shows it (mean over the 10 runs).
-  \par\vspace{0.3cm}\noindent
-  \agreementtable{Outcome}{1007}{290}{17}{122}\hfill
-  \agreementtable{Remaining time}{1055}{315}{28}{38}\hfill
-  \agreementtable{At least one KPI}{1291}{145}{0}{0}
-  \par\vspace{0.5cm}\noindent\hspace*{\fill}%
-  \agreementtable{Both KPIs}{783}{448}{33}{172}\hspace{0.08\textwidth}%
-  \agreementtable{Good points ($x = 5$, $y = 10$)}{933}{238}{81}{184}\hspace*{\fill}
+  \par\vspace{0.15cm}\noindent
+  \agreementtable{Outcome}{1007}{290}{17}{122}{0.78}{0.98}\hfill
+  \agreementtable{Remaining time}{1055}{315}{28}{38}{0.77}{0.97}\hfill
+  \agreementtable{At least one KPI}{1291}{145}{0}{0}{0.90}{1.00}
+  \par\vspace{0.25cm}\noindent\hspace*{\fill}%
+  \agreementtable{Both KPIs}{783}{448}{33}{172}{0.64}{0.96}\hspace{0.08\textwidth}%
+  \agreementtable{Good points ($x = 5$, $y = 10$)}{933}{238}{81}{184}{0.80}{0.92}\hspace*{\fill}
+  \par\vspace{0.25cm}
+  {\scriptsize \textbf{Precision} $= TP/(TP+FP)$: how many of the estimated improvements are real.
+  \textbf{Recall} $= TP/(TP+FN)$: how many of the real improvements are caught. Both should be close to 1.}
 \end{frame}
 
 \begin{frame}{Estimated vs.\ Simulated (bpi17-before): Summary}
@@ -1630,13 +1665,16 @@
   \footnotesize
   2345 recommended points in 1799 prefixes. Rows: the models estimate an improvement; columns: the
   simulation shows it (mean over the 10 runs).
-  \par\vspace{0.3cm}\noindent
-  \agreementtable{Outcome}{1240}{558}{5}{542}\hfill
-  \agreementtable{Remaining time}{1533}{666}{60}{86}\hfill
-  \agreementtable{At least one KPI}{1876}{465}{2}{2}
-  \par\vspace{0.5cm}\noindent\hspace*{\fill}%
-  \agreementtable{Both KPIs}{934}{722}{26}{663}\hspace{0.08\textwidth}%
-  \agreementtable{Good points ($x = 5$, $y = 10$)}{1095}{279}{148}{823}\hspace*{\fill}
+  \par\vspace{0.15cm}\noindent
+  \agreementtable{Outcome}{1240}{558}{5}{542}{0.69}{1.00}\hfill
+  \agreementtable{Remaining time}{1533}{666}{60}{86}{0.70}{0.96}\hfill
+  \agreementtable{At least one KPI}{1876}{465}{2}{2}{0.80}{1.00}
+  \par\vspace{0.25cm}\noindent\hspace*{\fill}%
+  \agreementtable{Both KPIs}{934}{722}{26}{663}{0.56}{0.97}\hspace{0.08\textwidth}%
+  \agreementtable{Good points ($x = 5$, $y = 10$)}{1095}{279}{148}{823}{0.80}{0.88}\hspace*{\fill}
+  \par\vspace{0.25cm}
+  {\scriptsize \textbf{Precision} $= TP/(TP+FP)$: how many of the estimated improvements are real.
+  \textbf{Recall} $= TP/(TP+FN)$: how many of the real improvements are caught. Both should be close to 1.}
 \end{frame}
 
 \begin{frame}{Estimated vs.\ Simulated (bpi17-after): Summary}
@@ -1694,13 +1732,16 @@
   \footnotesize
   924 recommended points in 623 prefixes. Rows: the models estimate an improvement; columns: the
   simulation shows it (mean over the 10 runs).
-  \par\vspace{0.3cm}\noindent
-  \agreementtable{Outcome}{619}{162}{11}{132}\hfill
-  \agreementtable{Remaining time}{557}{169}{15}{183}\hfill
-  \agreementtable{At least one KPI}{802}{108}{5}{9}
-  \par\vspace{0.5cm}\noindent\hspace*{\fill}%
-  \agreementtable{Both KPIs}{376}{221}{19}{308}\hspace{0.08\textwidth}%
-  \agreementtable{Good points ($x = 5$, $y = 10$)}{481}{120}{30}{293}\hspace*{\fill}
+  \par\vspace{0.15cm}\noindent
+  \agreementtable{Outcome}{619}{162}{11}{132}{0.79}{0.98}\hfill
+  \agreementtable{Remaining time}{557}{169}{15}{183}{0.77}{0.97}\hfill
+  \agreementtable{At least one KPI}{802}{108}{5}{9}{0.88}{0.99}
+  \par\vspace{0.25cm}\noindent\hspace*{\fill}%
+  \agreementtable{Both KPIs}{376}{221}{19}{308}{0.63}{0.95}\hspace{0.08\textwidth}%
+  \agreementtable{Good points ($x = 5$, $y = 10$)}{481}{120}{30}{293}{0.80}{0.94}\hspace*{\fill}
+  \par\vspace{0.25cm}
+  {\scriptsize \textbf{Precision} $= TP/(TP+FP)$: how many of the estimated improvements are real.
+  \textbf{Recall} $= TP/(TP+FN)$: how many of the real improvements are caught. Both should be close to 1.}
 \end{frame}
 
 \begin{frame}{Estimated vs.\ Simulated (\texttt{BPI12\_sim}): Summary}

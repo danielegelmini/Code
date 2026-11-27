@@ -34,7 +34,7 @@ import pm4py
 from pm4py.objects.log.importer.xes import importer as xes_importer
 
 from utils.simulation_functions import build_recommender_df
-from utils.pre_processing_functions import convert_dtypes_bpi12
+from utils.pre_processing_functions import convert_dtypes_bpi12, remove_short_traces, MIN_CASE_EVENTS
 from utils.get_features import get_features
 
 from prosit.simulator import SimulatorParameters, SimulatorEngine
@@ -216,10 +216,11 @@ def setup_simulator(case_dir: Path, case_study: str, force_rediscover: bool, leg
     if not cache_valid:
         log_path = _find_xes_log(case_dir, case_study)
         print(f"Loading event log: {log_path}")
-        log = xes_importer.apply(str(log_path))
+        # whole log (training and test cases), without the cases removed by the preprocessing, like the Petri net
+        log = remove_short_traces(xes_importer.apply(str(log_path)))
 
-        print(f"Discovering simulation parameters from the full event log "
-              f"({len(log)} cases; this can take a few minutes)...")
+        print(f"Discovering simulation parameters from the whole event log without the cases with fewer than "
+              f"{MIN_CASE_EVENTS} events ({len(log)} cases; this can take a few minutes)...")
         params.discover_from_eventlog(log, max_depth_tree=3)
         params_cache_path.parent.mkdir(parents=True, exist_ok=True)
         params.to_json(str(params_cache_path))

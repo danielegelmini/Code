@@ -1,0 +1,140 @@
+\chapter{Results and Discussion}
+\label{chap:results}
+This chapter answers the two research questions of Section~\ref{sec:ev:rq}. On each of the four logs, the method was asked for recommendations on every running case of $\mathcal{L}^{\mathrm{run}}$; at most 4.1\% of the cases received none, and between 62\% and 79\% received exactly one (Table~\ref{tab:ev:filter}). For every recommendation, the improvement it brings to each KPI over the baseline is assessed in two ways: by the predictive models of the method, and by simulating the case ten times with and ten times without a recommendation. Section~\ref{sec:res:rq1} answers RQ1 by comparing the two, through the three labels of Section~\ref{subsec:ev:sim:measures}. Section~\ref{sec:res:rq2} answers RQ2 by measuring in simulation how much the recommendations expected to improve a KPI actually improve it, and Section~\ref{sec:res:limits} discusses the limits of the method and of its evaluation, together with the directions of future work they suggest.
+
+
+\section{Research Question RQ1}
+\label{sec:res:rq1}
+RQ1 asks how often the recommendations lead to actual improvements in one or more KPIs. It is answered on every recommendation that the method returns for the running cases (Section~\ref{subsec:ev:sim:measures}), so a case with several recommendations contributes each of them; the cases without any recommendation, 5 in BAC, 22 in BPIC2012, 50 in bpi17-before and 41 in bpi17-after, contribute none. Table~\ref{tab:res:rq1} gives, for each label, the share of the recommendations that the method expects to improve the KPI and the share of effective recommendations among them.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{l rr ccc ccc}
+    \toprule
+     & & & \multicolumn{3}{c}{Expected to improve (\%)} & \multicolumn{3}{c}{Effective recommendations (\%)} \\
+    \cmidrule(lr){4-6} \cmidrule(lr){7-9}
+    Log & Cases & Recomm. & Outcome & Time & Both & Outcome & Time & Both \\
+    \midrule
+    BAC          & 1\,871 & 2\,293 & 81.9 & 74.5 & 56.8 & 54.5 & 56.7 & 34.7 \\
+    BPIC2012     &    601 &    978 & 61.9 & 85.2 & 50.2 & 81.0 & 76.2 & 60.3 \\
+    bpi17-before & 1\,168 & 1\,436 & 90.3 & 95.4 & 85.7 & 77.6 & 77.0 & 63.6 \\
+    bpi17-after  & 1\,799 & 2\,345 & 76.7 & 93.8 & 70.6 & 69.0 & 69.7 & 56.4 \\
+    \bottomrule
+  \end{tabular}
+  \caption{RQ1 over all the recommendations returned for the running cases with at least one recommendation (Cases). For each KPI, Expected to improve is the share of the recommendations that the method expects to improve it, and Effective recommendations is the share of these recommendations for which the simulation confirms the improvement.}
+  \label{tab:res:rq1}
+\end{table}
+
+When the method expects a KPI to improve, the improvement occurs for 54.5\% to 81.0\% of the recommendations, depending on the log and the KPI. Between 61.9\% and 95.4\% of the recommendations are expected to improve each KPI, and at least half of them both KPIs. The errors that this share counts, expected improvements that do not occur, are also the ones that matter most, since a recommendation that brings no improvement makes the user act on the case for nothing.
+
+BAC has the lowest share of effective recommendations on every label because most of its recommendations do not change the case. In 59.0\% of them all ten baseline runs take the recommended activity next, so the continuation with the step and the one without it are in practice the same; in the loan logs this happens to at most 3.3\% of the recommendations. The predictive models see that such a step changes little, and their estimates for the step and for the baseline are almost equal. Any difference counts as an expected improvement, however small, while in simulation the two continuations differ only by chance: on these recommendations 53.4\% are effective on the outcome and 46.5\% on the remaining time. On the recommendations that change the next step of at least one baseline run, 56.7\% and 71.5\% are.
+
+Such recommendations are common in BAC because of where its running cases stand at $t_{\mathrm{split}}$. Most of them are in states that are almost always followed by the same activity, so there is little choice of the next step, and the recommended activity is often the one that the case would perform anyway. In the loan logs this happens less often: the running cases stand at points where several activities can follow, and a recommendation chooses among different next steps.
+
+In BAC a large estimated improvement is more reliable. When the method expects a recommendation to make the case at least 5\% shorter, the improvement occurs for 77.9\% of such recommendations, but only 21.2\% of the BAC recommendations receive such an estimate.
+
+In BPIC2012 and bpi17-before, 76.2\% to 81.0\% of the recommendations are effective on the two KPIs, since they do change the case.
+
+bpi17-after has fewer effective recommendations on both KPIs, 69.0\% on the outcome and 69.7\% on the remaining time. On the outcome, the share rises to 81.0\% when an improvement of at least 10 points is required. On the remaining time, it is lowered by the recommendations of \texttt{A\_Cancelled}. They are mostly given when the case is already close to its end, so cancelling it changes little, and the case becomes shorter for only 45.1\% of them. Without them, 75.1\% of the recommendations are effective on the remaining time.
+
+Requiring both KPIs to improve gives the fewest effective recommendations in every log: a recommendation expected to improve both is right only if it also improves both in simulation, which happens less often than improving one of them.
+
+The answer to RQ1 is that an expected improvement occurs for most recommendations, though not for all of them. When the method expects a KPI to improve, the improvement occurs for 76.2\% to 81.0\% of the recommendations in BPIC2012 and bpi17-before, for 69.0\% (outcome) and 69.7\% (remaining time) of those in bpi17-after, and for 54.5\% and 56.7\% of those in BAC, where most recommendations do not change the case. When both KPIs are expected to improve, both do for 34.7\% to 63.6\% of the recommendations. The errors are fewer where the method expects a larger effect.
+
+
+
+\section{Research Question RQ2}
+\label{sec:res:rq2}
+RQ2 asks to what extent the recommendations improve the KPIs of a running case. To answer it, the recommendations that the method estimates to improve one or more KPIs are taken, and the improvement they bring is quantified in simulation. They form three sets $\mathcal{C}$: the recommendations estimated to improve the outcome, those estimated to improve the remaining time and those estimated to improve both KPIs over the baseline, so that a recommendation of the third set belongs to the other two as well. Over each set the outcome gain $\Delta_o$ and the time reduction $\Delta_t$ of Equation~\eqref{eq:ev:gains} are averaged with Equation~\eqref{eq:ev:expected},
+\[
+  \mathbb{E}_{\mathcal{C}}[\Delta] = \frac{1}{N_{\mathcal{C}}}
+  \sum_{\sigma_{(k)} :\, \mathcal{C}_{\sigma_{(k)}} \neq \varnothing} \frac{1}{\lvert \mathcal{C}_{\sigma_{(k)}} \rvert}
+  \sum_{C \in \mathcal{C}_{\sigma_{(k)}}} \Delta(C),
+\]
+first over the recommendations $\mathcal{C}_{\sigma_{(k)}}$ of each prefix $\sigma_{(k)}$ and then over the $N_{\mathcal{C}}$ prefixes that have at least one recommendation in $\mathcal{C}$. Table~\ref{tab:res:rq2} gives the two expected values, the outcome gain in percentage points and the time reduction in days. If $N_{\mathrm{all}}$ denotes the number of prefixes with at least one recommendation, one per case, which is the Cases column of Table~\ref{tab:res:rq1}, the last row of each log gives
+\[
+  \text{Share of total cases} = 100 \cdot \frac{N_{\mathcal{C}}}{N_{\mathrm{all}}},
+\]
+the share of these cases in which at least one recommendation is estimated to improve the KPI of the column, and so how many of the cases the two expected values describe.
+
+
+\begin{table}[ht]
+  \centering
+  \small
+  % the three value columns share the width of their common header, so that they are equally spaced
+  \newlength{\rqtwocol}
+  \settowidth{\rqtwocol}{Recommendations estimated to improve}
+  \setlength{\rqtwocol}{\dimexpr(\rqtwocol - 4\tabcolsep)/3\relax}
+  \begin{tabular}{ll rrr}
+    \toprule
+     & & \multicolumn{3}{c}{Recommendations estimated to improve} \\
+    \cmidrule(lr){3-5}
+    Log & Quantity & \makebox[\rqtwocol][r]{Outcome} & \makebox[\rqtwocol][r]{Time} & \makebox[\rqtwocol][r]{Both} \\
+    \midrule
+    BAC          & Outcome gain (pp) &    1.3 &    1.4 &    1.2 \\
+                 & Time reduction (days) &  0.08 &  1.23 &  0.34 \\
+    \cmidrule[0.03em](l){2-5}
+                 & Share of total cases (\%) &  93.3 &  81.9 &  68.0 \\
+    \midrule
+    BPIC2012     & Outcome gain (pp) &   22.4 & $-1.0$ &   24.7 \\
+                 & Time reduction (days) &  1.43 &  3.35 &  2.82 \\
+    \cmidrule[0.03em](l){2-5}
+                 & Share of total cases (\%) &  99.8 &  98.2 &  81.2 \\
+    \midrule
+    bpi17-before & Outcome gain (pp) &   20.3 &   15.1 &   20.5 \\
+                 & Time reduction (days) &  3.92 &  3.90 &  4.12 \\
+    \cmidrule[0.03em](l){2-5}
+                 & Share of total cases (\%) &  97.3 &  99.6 &  93.8 \\
+    \midrule
+    bpi17-after  & Outcome gain (pp) &   16.8 &    3.7 &   18.0 \\
+                 & Time reduction (days) &  3.03 &  3.24 &  3.32 \\
+    \cmidrule[0.03em](l){2-5}
+                 & Share of total cases (\%) &  99.2 &  97.3 &  92.1 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Expected gains in simulation over the recommendations that the method estimates to improve the KPI of the column (Equation~\eqref{eq:ev:expected}), and share of the cases with at least one such recommendation.}
+  \label{tab:res:rq2}
+\end{table}
+
+Three patterns are expected in Table~\ref{tab:res:rq2}. The recommendations of the Outcome column should have a larger outcome gain than those of the Time column, and those of the Time column a larger time reduction than those of the Outcome column, since each column collects the recommendations expected to improve its own KPI. The recommendations of the Both column should have the best gains on both KPIs, but over fewer cases, since fewer recommendations are expected to improve both KPIs than one of them.
+
+The values of the table also include the recommendations whose expected improvement does not occur in simulation, the errors counted by the share of effective recommendations in Section~\ref{sec:res:rq1}. On the KPI of their column these recommendations have a gain of zero or less, so they lower the mean gain of the column. The table therefore gives what following the recommendations of a column brings on average, and not how large an improvement is when it occurs.
+
+BAC has the smallest gains, between 1.2 and 1.4 points on the outcome in every column and 1.23 days of time reduction in the Time column. As Section~\ref{sec:res:rq1} showed, most BAC recommendations are the step that the case would take anyway, so the simulation continues the case in nearly the same way with and without them. For 39.6\% of the recommendations of the Outcome column, averaged over the cases as above, the outcome gain is zero, and for more than half of these all the runs are positive in both settings. The outcome gains of the three columns are therefore almost the same, and the Both column, at 1.2 points and 0.34 days, does not reach the gains of the other two.
+
+In BPIC2012 the two KPIs move apart. The recommendations of the Outcome column raise the outcome by 22.4 points but shorten the case by 1.43 days only, and those of the Time column shorten it by 3.35 days and lower the outcome by 1.0 point, the only negative gain in the table. The Both column has the largest outcome gain of the log, 24.7 points, and a time reduction of 2.82 days, slightly below that of the Time column.
+
+In bpi17-before the two KPIs move together more than in the other logs. The recommendations of the Time column also raise the outcome by 15.1 points, and those of the Outcome column shorten the case as much as those of the Time column, by 3.92 and 3.90 days. The Both column has the largest gains of the log, 20.5 points and 4.12 days, as expected.
+
+bpi17-after behaves like bpi17-before with smaller cross effects: the recommendations of the Time column raise the outcome by 3.7 points, and those of the Outcome column shorten the case by 3.03 days. Its outcome gain in the Outcome column, 16.8 points, is the lowest of the three loan logs, in line with its lower share of effective recommendations on the outcome in Table~\ref{tab:res:rq1}. The Both column again has the largest gains, 18.0 points and 3.32 days.
+
+In every log the Both column covers fewer cases than the other two, between 68.0\% and 93.8\% against at least 81.9\%. Since the method expects an improvement in almost every case, each of the three columns covers more than 80\% of the cases in the loan logs.
+
+The answer to RQ2 is that following the recommendations improves the KPI they are expected to improve in all four logs, by an amount that depends on the log. In the loan logs, the recommendations expected to improve the outcome raise the share of positive runs by 16.8 to 22.4 percentage points, and those expected to shorten the case shorten it by 3.24 to 3.90 days, in at least 97.3\% of the cases. In BAC the gains are small, 1.3 points and 1.23 days, because most of its recommendations do not change the course of the case. Requiring both KPIs gives the largest outcome gain in the loan logs, at the cost of fewer cases.
+
+
+
+\section{Limitations and Future Work}
+\label{sec:res:limits}
+The current section will present the limitations of the work present in this thesis and will touch upon future work to potentially address these limitations.
+
+The results above rest on one evaluation setting and on a few design choices of the method, and each of them limits what the results can say. Some of these limits emerged from the analysis of RQ1; others come from choices made in Chapters~\ref{chap:methodology} and~\ref{chap:evaluation} that the experiments did not put to the test.
+
+
+The test set holds one prefix per running case, cut at a single instant, $t_{\mathrm{split}}$, wherever the case stood at that instant, and these prefixes are not a fair sample of the states of a case. As Section~\ref{sec:res:rq1} showed, they tend to stand in the long waits of the process: at a point where the next step is open in the loan logs, in states with an almost fixed next step in BAC. The shares of effective recommendations of Table~\ref{tab:res:rq1} describe the method in these states only. A test set built in another way, with prefixes of different lengths, would show how the method behaves over the whole course of a case. It could be obtained by repeating the evaluation at several split instants, or by cutting the cases of $\mathcal{L}^{\mathrm{test}}$, whose continuation is known, at random positions.
+
+Any such evaluation would still judge the recommendations in simulation, and the runs of the simulator are random. Each recommendation is simulated only ten times, against ten baseline runs, so part of every measure is noise: two complete runs of the BAC evaluation with the same simulator gave shares of effective recommendations on the outcome a few points apart. More runs per case would reduce this noise. Repeating the evaluation with simulators built in other ways, for instance ones that model the queues of the resources, would add evidence of the effectiveness and robustness of the method, since it would show whether the conclusions hold beyond the simulator used here.
+
+The simulation also showed where the decision rule of the method falls short. Every positive estimated difference over the baseline counts as an improvement, however small, and in BAC this lets through the 59.0\% of the recommendations that are the step the case takes anyway, whose simulated effect is left to chance; when the expected reduction of the remaining time is at least 5\%, the share of effective recommendations reaches 77.9\%. The baseline adds to the problem, because it gives no next step (Section~\ref{subsec:met:offline:training}): a candidate is compared with the continuation that the models expect when no step is given, and not with the step that the case would most likely take. A recommendation could instead be issued only when it differs from the most frequent next activity of the prefix and improves on it by a minimum amount, set relative to the KPI, for example a share of the remaining time. When no candidate passes this test, the method would tell the user that the case can go on as usual.
+
+How large an estimated difference is depends on what the predictive models see of a case. The activity frequency encoding is simple and often adequate, but it keeps, for the earlier events of a prefix, how many times each activity occurred and not in which order (Section~\ref{subsec:met:offline:training}). The feasibility prescription module reads the last $w = 5$ activities in order, while the models see only their counts, so two prefixes that the module tells apart can receive the same estimates. An encoding that keeps the order, at least within the window, or models that read the prefix as a sequence would let the predictions use the information that the module already uses. Testing several encodings on the same logs would show whether, and by how much, they improve the estimates.
+
+The models do see the resource of the next step, but they make little use of it: it accounts for less than 1\% of the importance in every log, and the resources of one activity get nearly the same estimates (Section~\ref{sec:ev:online}). A recommendation addressed to a person is also fragile in a large organization, since it has to be revised by hand whenever that person changes position or leaves. Recommending the role that should perform the activity fits both observations, and BAC already records the role of each resource.
+
+The method is built to offer the user a few alternatives, but in these logs most running cases receive only one. A case with at least one recommendation receives 1.23 to 1.63 of them on average, and only 19.5\% to 35.8\% of these cases receive more than one. No case receives more than four, so the selection by dispersion of Section~\ref{subsec:met:online:selection} never had to reduce a front to $K = 5$ points. This follows from the logs and from the setting of the evaluation, not from the selection rule. At the point where the running cases are cut, few different next steps are possible. BAC offers fewer than three candidates per prefix. In the loan logs, the fourteen or so candidates are mostly the same few activities with different resources, and the models give such candidates almost the same estimates (Section~\ref{sec:ev:online}). The thresholds of the feasibility prescription module also remove the rare continuations (Section~\ref{subsec:ev:off:feasible}). Without the threshold on the resources, a case would receive 1.54 to 4.46 recommendations on average. The added ones, however, are an activity already on the front performed by a rare resource, and their estimated KPIs are almost the same as those of the activity with its usual resource. They would add alternatives in number but not in substance. The evaluation therefore judges the recommendations mostly one at a time, and says little about the choice among alternatives that the method is meant to support. A process with more decision points, or a test set cut where several activities can follow, would put this part of the method to the test.
+
+The method also recommends a step for each running case on its own. The candidates of a case are scored as if no other case were running, while in a real process the resources are shared among the cases and may already be busy with other work. Two running cases can therefore be recommended the same resource at the same time, and a recommended resource may have to finish other activities before it can perform the step. Taking these effects between cases into account requires information that the models do not have, such as how many cases each resource is handling and which resources are free when the recommendation is asked. With roles, it would also open the question of whether it pays to wait for a busy resource or to hand the activity to another member of the team. Evaluating such recommendations would need one of the simulators with resource queues mentioned above.
+
+Even with richer information, the models would still learn from what happened in the log, where each activity was chosen by an employee for reasons that the log may not record. The method assumes that the log is complete, that is, that the attributes of a case contain every reason why an activity was performed on it, and in a real process this never holds. If a step is usually performed on cases that were already going well, for reasons that the log does not record, the models credit the step with part of their good outcome, and the estimated effect of a recommendation mixes the effect of the step with the kind of cases on which it is usually performed. Causal methods estimate the effect of a step separately from the cases on which it tends to occur, but on a real log their estimates cannot be checked, because the outcome of a case under a step that was not taken is never observed. A synthetic environment such as SimBank~\cite{demoor2025simbanksimulationsolutionprescriptive}, which simulates a loan application process and gives the true outcome of each case under every possible intervention, would allow these methods to be applied and their estimates to be compared with the true effects.

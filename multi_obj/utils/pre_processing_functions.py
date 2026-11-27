@@ -18,6 +18,25 @@ import pm4py
 # must differ from 'end', which is the real value of the last event of every trace.
 NO_NEXT_TOKEN = "__NO_NEXT__"
 
+# Cases with fewer events than this are removed from every log, since they leave too few prefixes on which to
+# recommend (only BAC has such cases). The same rule is applied wherever the simulator is discovered (Petri net and
+# simulation parameters) and where the real log is compared with the baseline runs, so that the simulator models
+# the same cases as the rest of the pipeline.
+MIN_CASE_EVENTS = 4
+
+
+def remove_short_cases(df, case_id_name="case:concept:name", min_events=MIN_CASE_EVENTS):
+    """The event-log DataFrame without the cases that have fewer than min_events events."""
+    return df[df.groupby(case_id_name)[case_id_name].transform("count") >= min_events].reset_index(drop=True)
+
+
+def remove_short_traces(log, min_events=MIN_CASE_EVENTS):
+    """remove_short_cases for a pm4py EventLog (a list of traces), keeping the attributes of the log."""
+    from pm4py.objects.log.obj import EventLog
+    return EventLog([trace for trace in log if len(trace) >= min_events], attributes=log.attributes,
+                    extensions=log.extensions, omni_present=log.omni_present, classifiers=log.classifiers,
+                    properties=log.properties)
+
 
 def add_no_recommendation_copy(df, next_activity_name="NEXT_ACTIVITY", next_resource_name="NEXT_RESOURCE"):
     """
@@ -82,8 +101,8 @@ def data_pre_processing(case_study, case_id_position, start_date_position, date_
     print("...adding outcome label...")
     df = data_labelling(df, case_study)
 
-    # Remove cases with less than 3 events (not meaningful for recommendation purpose)
-    df = df[df.groupby(case_id_name)[case_id_name].transform('count') > 3].reset_index(drop=True)
+    # Remove the cases with fewer than MIN_CASE_EVENTS events (too few prefixes on which to recommend)
+    df = remove_short_cases(df, case_id_name)
 
     df = df.rename(columns={"time_timestamp": "time:timestamp", "start_timestamp": "start:timestamp", "leadtime":"total_time"})
     del df['time_from_midnight']

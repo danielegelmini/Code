@@ -55,7 +55,7 @@ from utils.simulation_functions import (
     activity_column_name,
     resource_column_name,
 )
-from utils.pre_processing_functions import convert_dtypes_bpi12
+from utils.pre_processing_functions import convert_dtypes_bpi12, remove_short_cases
 
 CASE_STUDIES = ["BAC", "BPI12", "bpi17_after", "bpi17_before"]
 SIM_SUBDIR = "prosit_simulation_results"
@@ -176,7 +176,9 @@ def load_real_log(case_dir: Path, case_study: str, encoded_activity):
         raise FileNotFoundError(f"Real event log not found: {log_path}")
 
     log = pm4py.read_xes(str(log_path))
-    real_df = pm4py.convert_to_dataframe(log)
+    # the log after preprocessing: without the cases with fewer than MIN_CASE_EVENTS events, which the
+    # running cases (and so the baseline runs) never include
+    real_df = remove_short_cases(pm4py.convert_to_dataframe(log))
 
     real_df[case_id_name] = real_df[case_id_name].astype(str)
 

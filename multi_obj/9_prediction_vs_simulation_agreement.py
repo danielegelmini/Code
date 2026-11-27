@@ -30,10 +30,10 @@ then as a compact SUMMARY:
      predicted and on the simulated changes. (x = 0, y = 0 gives back "improves both"; x = 0 with no limit
      on y "improves at least one".)
   4. expected value with the recommendation, E_p { E_r [ (sum_i S_i) / n_sim ] } (averaged over the ranks of
-     a prefix, then over the prefixes), on the points of each table of sections 1-3 that the prediction judges
-     as improving: the outcome, the time, both KPIs, at least one KPI, and the good points (as if only those
-     were recommended, with the share of prefixes left with at least one) -- simulated and predicted for each
-     quantity, where (sum_i S_i) / n_sim is:
+     a prefix, then over the prefixes), on the points of each table of sections 1-3 that the PREDICTION says
+     improve (the RQ2 table of the thesis), whatever the simulation says, so that the false positives are
+     averaged in too: the outcome, the time, both KPIs, at least one KPI, and the good points, with the share
+     of prefixes left with at least one -- simulated and predicted for each quantity, where (sum_i S_i) / n_sim is:
        outcome, simulated: the share of positive runs (S_i = 1 if run i is positive);
        outcome, predicted: the predicted probability of a positive outcome;
        time, simulated:    the mean remaining time over the runs (S_i = remaining time of run i);
@@ -46,6 +46,12 @@ then as a compact SUMMARY:
        time won, predicted: the confidence filter's probability that the time with the recommendation is
                             shorter than without it, prob_time_better;
      0.5 = no effect, above 0.5 = the recommendation shortens the time.
+  5. precision and recall per prefix instead of per point (the RQ1 table of the thesis), for the outcome, the
+     time, both KPIs and at least one KPI: a prefix is predicted yes when at least one of its points is,
+     simulated yes when at least one of its points is, and confirmed when at least one point is yes on both
+     sides, so that the recommendation expected to improve is also one that does;
+     precision = confirmed / predicted yes, recall = confirmed / simulated yes. Every prefix weighs the same
+     however many points it has; the prefixes without any recommendation have no points and are left out.
 (Step 3's rank numbers are only the order of the candidate list, not a preference: no rank is analysed apart.)
 
 Writes 9_prediction_vs_simulation_agreement.txt (the report) and .csv (the numbers, one row per case study,
@@ -70,10 +76,11 @@ HERE = Path(__file__).resolve().parent
 DEFAULT_CASE_STUDIES = "BAC,BPI12,bpi17_before,bpi17_after"
 EVAL_TABLES_SUBDIR = "evaluation_tables"
 OUT_STEM = "9_prediction_vs_simulation_agreement"
-# section 4 selections: the points that the prediction judges as improving the outcome, the time, both, at least
-# one KPI, and the good points (pred_improves_<key>, pred_good); the values are their titles in the report
-SELECTIONS = {"outcome": "improves the outcome", "time": "improves the time", "both": "improves both KPIs",
-              "any": "improves at least one KPI", "good": "good points"}
+# section 4 selections: the points that the prediction says improve the outcome, the time, both, at least one KPI,
+# and the predicted good points (pred_improves_<key>, pred_good); the values are their titles in the report
+SELECTIONS = {"outcome": "predicted to improve the outcome", "time": "predicted to improve the time",
+              "both": "predicted to improve both KPIs", "any": "predicted to improve at least one KPI",
+              "good": "predicted good points"}
 
 
 def load_tables(base_dir: Path, case_study: str, method: str) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -249,6 +256,50 @@ def agreement(pred: pd.Series, sim: pd.Series) -> dict:
             }
 
 
+def prefix_agreement(p: pd.DataFrame, pred: pd.Series, sim: pd.Series) -> dict:
+    """Section 5: precision and recall on the prefixes instead of the points.
+
+    Args:
+        p: the points (one row per (case, rank)), with the case id column.
+        pred: one boolean per point, the flag on the predicted side (e.g. pred_improves_outcome), same index as p.
+        sim: the same flag on the simulated side, same index.
+
+    Returns:
+        A dict: n_prefixes; prefix_pred_yes (prefixes with at least one point predicted yes), prefix_sim_yes (at
+        least one point simulated yes), prefix_confirmed (at least one point yes on both sides);
+        prefix_precision_pct = confirmed / predicted yes, prefix_recall_pct = confirmed / simulated yes.
+    """
+    # per prefix: does at least one of its points carry the flag (any over the ranks of the prefix)
+    flags = pd.DataFrame({"pred": pred, "sim": sim, "both": pred & sim}).groupby(p[case_id_name]).any()
+    n_pred, n_sim, n_conf = int(flags["pred"].sum()), int(flags["sim"].sum()), int(flags["both"].sum())
+    # NaN instead of a division by zero when no prefix is predicted / simulated yes
+    return {"n_prefixes": len(flags),
+            "prefix_pred_yes": n_pred,
+            "prefix_sim_yes": n_sim,
+            "prefix_confirmed": n_conf,
+            "prefix_precision_pct": 100.0 * n_conf / n_pred if n_pred else np.nan,
+            "prefix_recall_pct": 100.0 * n_conf / n_sim if n_sim else np.nan,
+            }
+
+
+def prefix_lines(prefix: dict) -> list[str]:
+    """Report lines of section 5.
+
+    Args:
+        prefix: one dict returned by prefix_agreement per KPI, keyed "outcome", "time", "both", "any".
+
+    Returns:
+        The lines of section 5, ending with an empty line.
+    """
+    lines = ["5. Per prefix (a prefix counts once; confirmed = at least one point predicted AND simulated yes)",
+             "                 predicted yes    simulated yes    confirmed   precision   recall"]
+    for kpi, a in prefix.items():
+        lines.append(f"   {kpi:13s} {a['prefix_pred_yes']:5d} / {a['n_prefixes']:<6d} {a['prefix_sim_yes']:5d} / "
+                     f"{a['n_prefixes']:<6d} {a['prefix_confirmed']:9d}   {a['prefix_precision_pct']:8.1f}%"
+                     f"   {a['prefix_recall_pct']:5.1f}%")
+    return lines + [""]
+
+
 def expected_over_prefixes(p: pd.DataFrame, column: str) -> float:
     """E_p { E_r [column] }: mean over the ranks of each prefix, then over the prefixes.
 
@@ -342,13 +393,16 @@ def expected_values(p: pd.DataFrame) -> dict:
         p: the points to average over (all of them, or the good ones only).
 
     Returns:
-        A dict: out_sim, out_pred (between 0 and 1), time_sim_days, time_pred_days, time_red_sim_days,
+        A dict: out_sim, out_pred (between 0 and 1), out_gain_sim, out_gain_pred (between -1 and 1), time_sim_days, time_pred_days, time_red_sim_days,
         time_red_pred_days, time_win_sim, time_win_pred (between 0 and 1, 0.5 = no effect).
     """
     e = lambda c: expected_over_prefixes(p, c)  # shorthand: E_p{E_r[column c]}
     # each quantity simulated and predicted, side by side
     return {"out_sim": e("sim_status_method_mean"),
             "out_pred": e("pred_status_with_rec"),
+            # outcome gain: with - without the recommendation (0.05 = 5 percentage points; 0 at the ceiling)
+            "out_gain_sim": e("sim_d_outcome_pp") / 100.0,
+            "out_gain_pred": e("pred_d_outcome_pp") / 100.0,
             "time_sim_days": e("sim_remaining_time_method_mean") / SECONDS_PER_DAY,
             "time_pred_days": e("pred_remaining_time_with_rec") / SECONDS_PER_DAY,
             "time_red_sim_days": e("sim_time_reduction") / SECONDS_PER_DAY,
@@ -370,12 +424,13 @@ def formula_lines(expected: dict, coverage: dict, n_prefixes: int) -> list[str]:
         The report lines of section 4, ending with an empty line.
     """
     lines = ["4. E_p{ E_r[ (sum_i S_i) / n_sim ] } with the recommendation -- simulation vs prediction,",
-             "   on the points that the prediction judges as improving / good (the ones of the tables of sections 1-3)"]
+             "   on the points that the PREDICTION says improve / are good (the predicted yes of sections 1-3)"]
     for selection, title in SELECTIONS.items():
         v = expected[selection]
         lines.append(f"  {title} ({coverage[selection]} of {n_prefixes} prefixes)")
         for label, sim_key, pred_key in (
                 ("outcome: share of positive runs / predicted probability", "out_sim", "out_pred"),
+                ("outcome gain: with - without recommendation", "out_gain_sim", "out_gain_pred"),
                 ("remaining time, days: mean over the runs / predicted", "time_sim_days", "time_pred_days"),
                 ("time reduction, days: baseline - with recommendation", "time_red_sim_days", "time_red_pred_days"),
                 ("time won: share of run pairs shorter / P(shorter)", "time_win_sim", "time_win_pred")):
@@ -413,14 +468,16 @@ def summary_block(summary: dict, expected: dict, coverage: dict, n_prefixes: int
               f"({100.0 * coverage['good'] / n_prefixes:.0f}%); good in the simulation too: {g['sim_yes_given_pred_yes_pct']:.0f}%",
               "",
               "4. Expected value with the recommendation (formula E_p{E_r[...]})",
-              "   outcome: share of positive runs / predicted probability; time: remaining time in days;",
+              "   outcome: share of positive runs / predicted probability; outcome gain: with - without;",
+              "   time: remaining time in days;",
               "   time reduction: baseline - with recommendation, days (positive = shorter);",
               "   time won: share of the (recommendation, baseline) run pairs with the recommendation shorter /",
               "   predicted P(time with < without) -- 0.5 = no effect",
-              "   columns: the points that the prediction judges as improving the outcome / the time / both /",
-              "   at least one KPI, and the good points",
+              "   columns: the points that the prediction says improve the outcome / the time / both /",
+              "   at least one KPI, and the predicted good points",
               " " * 28 + "".join(f"{s:>10s}" for s in SELECTIONS)]
     for kpi, sim_key, pred_key, fmt in (("outcome", "out_sim", "out_pred", ".3f"),
+                                        ("outcome gain", "out_gain_sim", "out_gain_pred", ".3f"),
                                         ("time, days", "time_sim_days", "time_pred_days", ".2f"),
                                         ("reduction", "time_red_sim_days", "time_red_pred_days", ".2f"),
                                         ("time won", "time_win_sim", "time_win_pred", ".3f")):
@@ -447,8 +504,9 @@ def analyse_case_study(case_study: str, p: pd.DataFrame, x: float, y: float):
     n_prefixes = p[case_id_name].nunique()  # distinct cases = prefixes
     lines = [f"{case_study}  ({len(p)} recommended points, {n_prefixes} prefixes)", ""]
     detail_lines, rows, summary = detailed_tables(p, x, y)
-    # the points of each table judged improving / good by the prediction: the ones that would be recommended
-    # under that rule
+    # the points of each table that the prediction says improve / are good, whatever the simulation says: the
+    # expected values then measure what following such a recommendation brings in the simulation, the false
+    # positives included (whether the direction is right is in sections 1-3 and 5)
     selected = {s: p[p["pred_good" if s == "good" else f"pred_improves_{s}"]] for s in SELECTIONS}
     coverage = {s: q[case_id_name].nunique() for s, q in selected.items()}
     # an empty selection: all the section 4 values NaN, with the same keys
@@ -457,7 +515,12 @@ def analyse_case_study(case_study: str, p: pd.DataFrame, x: float, y: float):
     for selection, values in expected.items():  # one CSV row per selection for section 4
         rows.append({"selection": selection, "section": "4_expected_values", "n_points": len(selected[selection]),
                      "prefixes": coverage[selection], "prefixes_total": n_prefixes, **values})
-    lines += (detail_lines + formula_lines(expected, coverage, n_prefixes)
+    # section 5: precision and recall per prefix, one CSV row per KPI
+    prefix = {kpi: prefix_agreement(p, p[f"pred_improves_{kpi}"], p[f"sim_improves_{kpi}"])
+              for kpi in ("outcome", "time", "both", "any")}
+    for kpi, a in prefix.items():
+        rows.append({"selection": "all", "section": f"5_prefix_{kpi}", **a})
+    lines += (detail_lines + formula_lines(expected, coverage, n_prefixes) + prefix_lines(prefix)
               + summary_block(summary, expected, coverage, n_prefixes, x, y))
     return lines, [{"case_study": case_study, **r} for r in rows]
 

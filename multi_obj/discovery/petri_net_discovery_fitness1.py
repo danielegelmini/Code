@@ -9,7 +9,8 @@ the net the simulations of 4_run_recommendation_simulation.py use (since 2026-10
 The net is the directly-follows graph (DFG) of the full log without W_ activities
 `case_studies/<dataset>/log_<dataset>_no_start_W_filtered.xes` (written by 0_filtering_W_activities.py;
 it is the net the start-time estimation uses to build the final log_<dataset>.xes; only the order of
-the completions matters, so its fake start times are irrelevant), converted with pm4py's "activity defines place" variant: one place per activity ("the last activity
+the completions matters, so its fake start times are irrelevant), without the cases with fewer than four events
+(removed by the preprocessing as well; only BAC has them, 2026-11-09), converted with pm4py's "activity defines place" variant: one place per activity ("the last activity
 executed was X"), one visible transition per observed step X -> Y, plus the start and end activities.
 So:
   - every trace of the log is replayable (fitness 1), whatever its loops or rare steps;
@@ -49,6 +50,9 @@ import pm4py
 from pm4py.objects.conversion.dfg import converter as dfg_converter
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))  # multi_obj/, for utils
+from utils.pre_processing_functions import remove_short_cases  # noqa: E402
+
 DEFAULT_CASE_STUDIES = "BAC,BPI12,bpi17_before,bpi17_after"
 LOG_FILE_NAME_TEMPLATE = "log_{dataset}_no_start_W_filtered.xes"
 
@@ -91,7 +95,8 @@ def process_case_study(base_dir: Path, case_study: str):
         xes_path = fallback
     t0 = time.time()
     print(f"=== {case_study} ({xes_path}) ===")
-    log = pnd.load_event_log(str(xes_path))
+    # without the cases removed by the preprocessing (fewer than MIN_CASE_EVENTS events; only BAC has them)
+    log = remove_short_cases(pnd.load_event_log(str(xes_path)))
     net, im, fm, n_edges = build_fitness1_net(log)
 
     out_dir = xes_path.parent / "discovery_output"

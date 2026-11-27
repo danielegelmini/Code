@@ -66,6 +66,8 @@ from utils.pre_processing_functions import (
     add_next_act_res,
     prepare_data_and_add_features,
     data_labelling,
+    remove_short_traces,
+    MIN_CASE_EVENTS,
 )
 
 warnings.filterwarnings("ignore")
@@ -205,8 +207,8 @@ def load_simulator(source_dir: Path, source_case_study: str, force_rediscover: b
         params = SimulatorParameters(net, im, fm)
         log_path = _find_xes_log(source_dir, source_case_study)
         print(f"Discovering simulation parameters (max_depth_tree={max_depth_tree}) from the "
-              f"full event log: {log_path}")
-        log = xes_importer.apply(str(log_path))
+              f"whole event log without the cases with fewer than {MIN_CASE_EVENTS} events: {log_path}")
+        log = remove_short_traces(xes_importer.apply(str(log_path)))
         print(f"  ({len(log)} cases; this can take a few minutes"
               f"{' -- longer with max_depth_tree>0, a decision tree is fit per transition/activity/resource' if max_depth_tree > 0 else ''})...")
         params.discover_from_eventlog(log, max_depth_tree=max_depth_tree)

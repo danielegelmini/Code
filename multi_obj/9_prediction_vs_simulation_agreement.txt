@@ -1,6 +1,6 @@
 ==============================================================================================================
 PREDICTED vs SIMULATED EFFECT OF THE RECOMMENDED ACTIONS
-Written by 9_prediction_vs_simulation_agreement.py - 2026-10-27 16:01:04 | method exhaustive | good points x = 5, y = 10
+Written by 9_prediction_vs_simulation_agreement.py - 2026-11-11 15:12:48 | method exhaustive | good points x = 5, y = 5
 ==============================================================================================================
 Changes against the no-recommendation baseline, each on its own side. Outcome: percentage points of the
 probability of a positive outcome; time: % of the baseline remaining time. Simulation: means over the runs;
@@ -11,101 +11,116 @@ BAC  (2293 recommended points, 1871 prefixes)
 1. Per KPI
   outcome (probability of a positive outcome)
     predicted improves :  1878 of 2293 points (81.9%)
-    of these, simulated improves too:  1013 (53.9%)  -- 44.2% of all points
-    reference -- predicted NOT improves (415 points), simulated improves anyway:   212 (51.1%)  => yes - no = +2.9 pp (0 = the model's yes/no says nothing)
+    of these, simulated improves too:  1024 (54.5%)  -- 44.7% of all points
+    reference -- predicted NOT improves (415 points), simulated improves anyway:   208 (50.1%)  => yes - no = +4.4 pp (0 = the model's yes/no says nothing)
                               simulated yes   simulated no
-    predicted yes                     1013            865
-    predicted no                       212            203
+    predicted yes                     1024            854
+    predicted no                       208            207
 
   remaining time
     predicted improves :  1708 of 2293 points (74.5%)
-    of these, simulated improves too:   985 (57.7%)  -- 43.0% of all points
-    reference -- predicted NOT improves (585 points), simulated improves anyway:   267 (45.6%)  => yes - no = +12.0 pp (0 = the model's yes/no says nothing)
+    of these, simulated improves too:   968 (56.7%)  -- 42.2% of all points
+    reference -- predicted NOT improves (585 points), simulated improves anyway:   288 (49.2%)  => yes - no = +7.4 pp (0 = the model's yes/no says nothing)
                               simulated yes   simulated no
-    predicted yes                      985            723
-    predicted no                       267            318
+    predicted yes                      968            740
+    predicted no                       288            297
 
 2. Both KPIs, at least one KPI
   improves outcome AND remaining time
     predicted improves :  1302 of 2293 points (56.8%)
-    of these, simulated improves too:   457 (35.1%)  -- 19.9% of all points
-    reference -- predicted NOT improves (991 points), simulated improves anyway:   299 (30.2%)  => yes - no = +4.9 pp (0 = the model's yes/no says nothing)
+    of these, simulated improves too:   452 (34.7%)  -- 19.7% of all points
+    reference -- predicted NOT improves (991 points), simulated improves anyway:   317 (32.0%)  => yes - no = +2.7 pp (0 = the model's yes/no says nothing)
                               simulated yes   simulated no
-    predicted yes                      457            845
-    predicted no                       299            692
+    predicted yes                      452            850
+    predicted no                       317            674
 
   improves outcome OR remaining time (at least one)
     predicted improves :  2284 of 2293 points (99.6%)
-    of these, simulated improves too:  1718 (75.2%)  -- 74.9% of all points
-    reference -- predicted NOT improves (9 points), simulated improves anyway:     3 (33.3%)  => yes - no = +41.9 pp (0 = the model's yes/no says nothing)
+    of these, simulated improves too:  1714 (75.0%)  -- 74.7% of all points
+    reference -- predicted NOT improves (9 points), simulated improves anyway:     5 (55.6%)  => yes - no = +19.5 pp (0 = the model's yes/no says nothing)
                               simulated yes   simulated no
-    predicted yes                     1718            566
-    predicted no                         3              6
+    predicted yes                     1714            570
+    predicted no                         5              4
 
-3. Good points (one KPI improved by >= 5 -- pp / % -- the other worsened by <= 10)
+3. Good points (one KPI improved by >= 5 -- pp / % -- the other worsened by <= 5)
   good
     predicted good :   508 of 2293 points (22.2%)
-    of these, simulated good too:   355 (69.9%)  -- 15.5% of all points
-    reference -- predicted NOT good (1785 points), simulated good anyway:   870 (48.7%)  => yes - no = +21.1 pp (0 = the model's yes/no says nothing)
+    of these, simulated good too:   323 (63.6%)  -- 14.1% of all points
+    reference -- predicted NOT good (1785 points), simulated good anyway:   738 (41.3%)  => yes - no = +22.2 pp (0 = the model's yes/no says nothing)
                               simulated yes   simulated no
-    predicted yes                      355            153
-    predicted no                       870            915
+    predicted yes                      323            185
+    predicted no                       738           1047
 
 4. E_p{ E_r[ (sum_i S_i) / n_sim ] } with the recommendation -- simulation vs prediction,
-   on the points that the prediction judges as improving / good (the ones of the tables of sections 1-3)
-  improves the outcome (1745 of 1871 prefixes)
+   on the points that the PREDICTION says improve / are good (the predicted yes of sections 1-3)
+  predicted to improve the outcome (1745 of 1871 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.833   predicted    0.833   difference +0.000
-    remaining time, days: mean over the runs / predicted       simulated    9.022   predicted    8.202   difference +0.820
-    time reduction, days: baseline - with recommendation       simulated   -0.075   predicted    0.243   difference -0.318
-    time won: share of run pairs shorter / P(shorter)          simulated    0.506   predicted    0.512   difference -0.005
-  improves the time (1532 of 1871 prefixes)
-    outcome: share of positive runs / predicted probability    simulated    0.820   predicted    0.801   difference +0.020
-    remaining time, days: mean over the runs / predicted       simulated    6.687   predicted    6.752   difference -0.065
-    time reduction, days: baseline - with recommendation       simulated    1.147   predicted    0.737   difference +0.411
-    time won: share of run pairs shorter / P(shorter)          simulated    0.526   predicted    0.521   difference +0.005
-  improves both KPIs (1273 of 1871 prefixes)
-    outcome: share of positive runs / predicted probability    simulated    0.837   predicted    0.829   difference +0.009
-    remaining time, days: mean over the runs / predicted       simulated    6.626   predicted    6.230   difference +0.396
-    time reduction, days: baseline - with recommendation       simulated    0.532   predicted    0.513   difference +0.019
-    time won: share of run pairs shorter / P(shorter)          simulated    0.519   predicted    0.519   difference -0.000
-  improves at least one KPI (1870 of 1871 prefixes)
+    outcome gain: with - without recommendation                simulated    0.013   predicted    0.015   difference -0.002
+    remaining time, days: mean over the runs / predicted       simulated    9.155   predicted    8.202   difference +0.953
+    time reduction, days: baseline - with recommendation       simulated    0.080   predicted    0.243   difference -0.163
+    time won: share of run pairs shorter / P(shorter)          simulated    0.511   predicted    0.512   difference -0.001
+  predicted to improve the time (1532 of 1871 prefixes)
+    outcome: share of positive runs / predicted probability    simulated    0.818   predicted    0.801   difference +0.017
+    outcome gain: with - without recommendation                simulated    0.014   predicted    0.004   difference +0.011
+    remaining time, days: mean over the runs / predicted       simulated    6.802   predicted    6.752   difference +0.050
+    time reduction, days: baseline - with recommendation       simulated    1.225   predicted    0.737   difference +0.488
+    time won: share of run pairs shorter / P(shorter)          simulated    0.527   predicted    0.521   difference +0.006
+  predicted to improve both KPIs (1273 of 1871 prefixes)
+    outcome: share of positive runs / predicted probability    simulated    0.835   predicted    0.829   difference +0.006
+    outcome gain: with - without recommendation                simulated    0.012   predicted    0.015   difference -0.003
+    remaining time, days: mean over the runs / predicted       simulated    6.830   predicted    6.230   difference +0.601
+    time reduction, days: baseline - with recommendation       simulated    0.341   predicted    0.513   difference -0.173
+    time won: share of run pairs shorter / P(shorter)          simulated    0.517   predicted    0.519   difference -0.002
+  predicted to improve at least one KPI (1870 of 1871 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.813   predicted    0.803   difference +0.010
-    remaining time, days: mean over the runs / predicted       simulated    8.628   predicted    8.151   difference +0.477
-    time reduction, days: baseline - with recommendation       simulated    0.350   predicted    0.379   difference -0.029
-    time won: share of run pairs shorter / P(shorter)          simulated    0.513   predicted    0.514   difference -0.000
-  good points (460 of 1871 prefixes)
-    outcome: share of positive runs / predicted probability    simulated    0.797   predicted    0.801   difference -0.004
-    remaining time, days: mean over the runs / predicted       simulated    7.557   predicted    8.741   difference -1.184
-    time reduction, days: baseline - with recommendation       simulated    4.629   predicted    2.495   difference +2.133
-    time won: share of run pairs shorter / P(shorter)          simulated    0.582   predicted    0.567   difference +0.015
+    outcome gain: with - without recommendation                simulated    0.013   predicted    0.007   difference +0.006
+    remaining time, days: mean over the runs / predicted       simulated    8.674   predicted    8.151   difference +0.524
+    time reduction, days: baseline - with recommendation       simulated    0.573   predicted    0.379   difference +0.194
+    time won: share of run pairs shorter / P(shorter)          simulated    0.517   predicted    0.514   difference +0.003
+  predicted good points (460 of 1871 prefixes)
+    outcome: share of positive runs / predicted probability    simulated    0.793   predicted    0.801   difference -0.008
+    outcome gain: with - without recommendation                simulated    0.038   predicted    0.031   difference +0.007
+    remaining time, days: mean over the runs / predicted       simulated    7.847   predicted    8.741   difference -0.894
+    time reduction, days: baseline - with recommendation       simulated    5.322   predicted    2.495   difference +2.827
+    time won: share of run pairs shorter / P(shorter)          simulated    0.604   predicted    0.567   difference +0.037
+
+5. Per prefix (a prefix counts once; confirmed = at least one point predicted AND simulated yes)
+                 predicted yes    simulated yes    confirmed   precision   recall
+   outcome        1745 / 1871    1081 / 1871         980       56.2%    90.7%
+   time           1532 / 1871    1064 / 1871         894       58.4%    84.0%
+   both           1273 / 1871     695 / 1871         450       35.3%    64.7%
+   any            1870 / 1871    1436 / 1871        1435       76.7%    99.9%
 
 SUMMARY
 1-2. Is the predicted improvement seen in the simulation too? (all points)
                  predicted        confirmed   if predicted NO,      discrimination
                  improves         by sim      sim improves anyway   (yes - no)
-   outcome        1878 ( 82%)      54%         51%                    +3
-   time           1708 ( 74%)      58%         46%                   +12
-   both           1302 ( 57%)      35%         30%                    +5
-   any            2284 (100%)      75%         33%                   +42
+   outcome        1878 ( 82%)      55%         50%                    +4
+   time           1708 ( 74%)      57%         49%                    +7
+   both           1302 ( 57%)      35%         32%                    +3
+   any            2284 (100%)      75%         56%                   +19
 
-3. Good points (x = 5, y = 10)
-   508 good points (22%), in 460 of 1871 prefixes (25%); good in the simulation too: 70%
+3. Good points (x = 5, y = 5)
+   508 good points (22%), in 460 of 1871 prefixes (25%); good in the simulation too: 64%
 
 4. Expected value with the recommendation (formula E_p{E_r[...]})
-   outcome: share of positive runs / predicted probability; time: remaining time in days;
+   outcome: share of positive runs / predicted probability; outcome gain: with - without;
+   time: remaining time in days;
    time reduction: baseline - with recommendation, days (positive = shorter);
    time won: share of the (recommendation, baseline) run pairs with the recommendation shorter /
    predicted P(time with < without) -- 0.5 = no effect
-   columns: the points that the prediction judges as improving the outcome / the time / both /
-   at least one KPI, and the good points
+   columns: the points that the prediction says improve the outcome / the time / both /
+   at least one KPI, and the predicted good points
                                outcome      time      both       any      good
-   outcome      simulated        0.833     0.820     0.837     0.813     0.797
+   outcome      simulated        0.833     0.818     0.835     0.813     0.793
                 predicted        0.833     0.801     0.829     0.803     0.801
-   time, days   simulated         9.02      6.69      6.63      8.63      7.56
+   outcome gain simulated        0.013     0.014     0.012     0.013     0.038
+                predicted        0.015     0.004     0.015     0.007     0.031
+   time, days   simulated         9.16      6.80      6.83      8.67      7.85
                 predicted         8.20      6.75      6.23      8.15      8.74
-   reduction    simulated        -0.08      1.15      0.53      0.35      4.63
+   reduction    simulated         0.08      1.23      0.34      0.57      5.32
                 predicted         0.24      0.74      0.51      0.38      2.50
-   time won     simulated        0.506     0.526     0.519     0.513     0.582
+   time won     simulated        0.511     0.527     0.517     0.517     0.604
                 predicted        0.512     0.521     0.519     0.514     0.567
    prefixes covered                93%       82%       68%      100%       25%
 
@@ -147,42 +162,54 @@ BPI12  (978 recommended points, 601 prefixes)
     predicted yes                      831            116
     predicted no                        13             18
 
-3. Good points (one KPI improved by >= 5 -- pp / % -- the other worsened by <= 10)
+3. Good points (one KPI improved by >= 5 -- pp / % -- the other worsened by <= 5)
   good
-    predicted good :   501 of 978 points (51.2%)
-    of these, simulated good too:   377 (75.2%)  -- 38.5% of all points
-    reference -- predicted NOT good (477 points), simulated good anyway:    20 (4.2%)  => yes - no = +71.1 pp (0 = the model's yes/no says nothing)
+    predicted good :   499 of 978 points (51.0%)
+    of these, simulated good too:   340 (68.1%)  -- 34.8% of all points
+    reference -- predicted NOT good (479 points), simulated good anyway:    11 (2.3%)  => yes - no = +65.8 pp (0 = the model's yes/no says nothing)
                               simulated yes   simulated no
-    predicted yes                      377            124
-    predicted no                        20            457
+    predicted yes                      340            159
+    predicted no                        11            468
 
 4. E_p{ E_r[ (sum_i S_i) / n_sim ] } with the recommendation -- simulation vs prediction,
-   on the points that the prediction judges as improving / good (the ones of the tables of sections 1-3)
-  improves the outcome (600 of 601 prefixes)
+   on the points that the PREDICTION says improve / are good (the predicted yes of sections 1-3)
+  predicted to improve the outcome (600 of 601 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.749   predicted    0.721   difference +0.028
+    outcome gain: with - without recommendation                simulated    0.224   predicted    0.177   difference +0.048
     remaining time, days: mean over the runs / predicted       simulated   14.272   predicted   14.455   difference -0.183
     time reduction, days: baseline - with recommendation       simulated    1.427   predicted    0.823   difference +0.604
     time won: share of run pairs shorter / P(shorter)          simulated    0.503   predicted    0.505   difference -0.002
-  improves the time (590 of 601 prefixes)
+  predicted to improve the time (590 of 601 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.509   predicted    0.514   difference -0.005
+    outcome gain: with - without recommendation                simulated   -0.010   predicted   -0.025   difference +0.014
     remaining time, days: mean over the runs / predicted       simulated   12.533   predicted   14.130   difference -1.597
     time reduction, days: baseline - with recommendation       simulated    3.353   predicted    1.358   difference +1.995
     time won: share of run pairs shorter / P(shorter)          simulated    0.577   predicted    0.528   difference +0.048
-  improves both KPIs (488 of 601 prefixes)
+  predicted to improve both KPIs (488 of 601 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.720   predicted    0.697   difference +0.022
+    outcome gain: with - without recommendation                simulated    0.247   predicted    0.200   difference +0.047
     remaining time, days: mean over the runs / predicted       simulated   15.270   predicted   16.196   difference -0.927
     time reduction, days: baseline - with recommendation       simulated    2.821   predicted    1.381   difference +1.440
     time won: share of run pairs shorter / P(shorter)          simulated    0.559   predicted    0.522   difference +0.037
-  improves at least one KPI (601 of 601 prefixes)
+  predicted to improve at least one KPI (601 of 601 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.582   predicted    0.577   difference +0.005
+    outcome gain: with - without recommendation                simulated    0.057   predicted    0.033   difference +0.024
     remaining time, days: mean over the runs / predicted       simulated   12.835   predicted   14.110   difference -1.276
     time reduction, days: baseline - with recommendation       simulated    2.875   predicted    1.171   difference +1.704
     time won: share of run pairs shorter / P(shorter)          simulated    0.556   predicted    0.521   difference +0.036
-  good points (498 of 601 prefixes)
+  predicted good points (497 of 601 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.724   predicted    0.701   difference +0.023
-    remaining time, days: mean over the runs / predicted       simulated   15.124   predicted   15.967   difference -0.843
-    time reduction, days: baseline - with recommendation       simulated    2.744   predicted    1.354   difference +1.390
-    time won: share of run pairs shorter / P(shorter)          simulated    0.556   predicted    0.522   difference +0.035
+    outcome gain: with - without recommendation                simulated    0.246   predicted    0.198   difference +0.048
+    remaining time, days: mean over the runs / predicted       simulated   15.134   predicted   15.988   difference -0.853
+    time reduction, days: baseline - with recommendation       simulated    2.764   predicted    1.356   difference +1.408
+    time won: share of run pairs shorter / P(shorter)          simulated    0.557   predicted    0.522   difference +0.035
+
+5. Per prefix (a prefix counts once; confirmed = at least one point predicted AND simulated yes)
+                 predicted yes    simulated yes    confirmed   precision   recall
+   outcome         600 / 601      487 / 601          486       81.0%    99.8%
+   time            590 / 601      466 / 601          459       77.8%    98.5%
+   both            488 / 601      309 / 601          296       60.7%    95.8%
+   any             601 / 601      570 / 601          569       94.7%    99.8%
 
 SUMMARY
 1-2. Is the predicted improvement seen in the simulation too? (all points)
@@ -193,24 +220,27 @@ SUMMARY
    both            491 ( 50%)      60%          3%                   +58
    any             947 ( 97%)      88%         42%                   +46
 
-3. Good points (x = 5, y = 10)
-   501 good points (51%), in 498 of 601 prefixes (83%); good in the simulation too: 75%
+3. Good points (x = 5, y = 5)
+   499 good points (51%), in 497 of 601 prefixes (83%); good in the simulation too: 68%
 
 4. Expected value with the recommendation (formula E_p{E_r[...]})
-   outcome: share of positive runs / predicted probability; time: remaining time in days;
+   outcome: share of positive runs / predicted probability; outcome gain: with - without;
+   time: remaining time in days;
    time reduction: baseline - with recommendation, days (positive = shorter);
    time won: share of the (recommendation, baseline) run pairs with the recommendation shorter /
    predicted P(time with < without) -- 0.5 = no effect
-   columns: the points that the prediction judges as improving the outcome / the time / both /
-   at least one KPI, and the good points
+   columns: the points that the prediction says improve the outcome / the time / both /
+   at least one KPI, and the predicted good points
                                outcome      time      both       any      good
    outcome      simulated        0.749     0.509     0.720     0.582     0.724
                 predicted        0.721     0.514     0.697     0.577     0.701
-   time, days   simulated        14.27     12.53     15.27     12.83     15.12
-                predicted        14.45     14.13     16.20     14.11     15.97
-   reduction    simulated         1.43      3.35      2.82      2.87      2.74
-                predicted         0.82      1.36      1.38      1.17      1.35
-   time won     simulated        0.503     0.577     0.559     0.556     0.556
+   outcome gain simulated        0.224    -0.010     0.247     0.057     0.246
+                predicted        0.177    -0.025     0.200     0.033     0.198
+   time, days   simulated        14.27     12.53     15.27     12.83     15.13
+                predicted        14.45     14.13     16.20     14.11     15.99
+   reduction    simulated         1.43      3.35      2.82      2.87      2.76
+                predicted         0.82      1.36      1.38      1.17      1.36
+   time won     simulated        0.503     0.577     0.559     0.556     0.557
                 predicted        0.505     0.528     0.522     0.521     0.522
    prefixes covered               100%       98%       81%      100%       83%
 
@@ -252,42 +282,54 @@ bpi17_before  (1436 recommended points, 1168 prefixes)
     predicted yes                     1291            145
     predicted no                         0              0
 
-3. Good points (one KPI improved by >= 5 -- pp / % -- the other worsened by <= 10)
+3. Good points (one KPI improved by >= 5 -- pp / % -- the other worsened by <= 5)
   good
     predicted good :  1171 of 1436 points (81.5%)
-    of these, simulated good too:   933 (79.7%)  -- 65.0% of all points
-    reference -- predicted NOT good (265 points), simulated good anyway:    81 (30.6%)  => yes - no = +49.1 pp (0 = the model's yes/no says nothing)
+    of these, simulated good too:   876 (74.8%)  -- 61.0% of all points
+    reference -- predicted NOT good (265 points), simulated good anyway:    69 (26.0%)  => yes - no = +48.8 pp (0 = the model's yes/no says nothing)
                               simulated yes   simulated no
-    predicted yes                      933            238
-    predicted no                        81            184
+    predicted yes                      876            295
+    predicted no                        69            196
 
 4. E_p{ E_r[ (sum_i S_i) / n_sim ] } with the recommendation -- simulation vs prediction,
-   on the points that the prediction judges as improving / good (the ones of the tables of sections 1-3)
-  improves the outcome (1136 of 1168 prefixes)
+   on the points that the PREDICTION says improve / are good (the predicted yes of sections 1-3)
+  predicted to improve the outcome (1136 of 1168 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.800   predicted    0.789   difference +0.011
+    outcome gain: with - without recommendation                simulated    0.203   predicted    0.175   difference +0.027
     remaining time, days: mean over the runs / predicted       simulated   13.253   predicted   14.431   difference -1.178
     time reduction, days: baseline - with recommendation       simulated    3.918   predicted    2.787   difference +1.130
     time won: share of run pairs shorter / P(shorter)          simulated    0.582   predicted    0.546   difference +0.036
-  improves the time (1163 of 1168 prefixes)
+  predicted to improve the time (1163 of 1168 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.746   predicted    0.738   difference +0.008
+    outcome gain: with - without recommendation                simulated    0.151   predicted    0.127   difference +0.024
     remaining time, days: mean over the runs / predicted       simulated   13.395   predicted   14.355   difference -0.961
     time reduction, days: baseline - with recommendation       simulated    3.902   predicted    3.017   difference +0.885
     time won: share of run pairs shorter / P(shorter)          simulated    0.589   predicted    0.557   difference +0.032
-  improves both KPIs (1096 of 1168 prefixes)
+  predicted to improve both KPIs (1096 of 1168 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.795   predicted    0.785   difference +0.010
+    outcome gain: with - without recommendation                simulated    0.205   predicted    0.180   difference +0.025
     remaining time, days: mean over the runs / predicted       simulated   13.475   predicted   14.731   difference -1.257
     time reduction, days: baseline - with recommendation       simulated    4.123   predicted    2.938   difference +1.185
     time won: share of run pairs shorter / P(shorter)          simulated    0.590   predicted    0.551   difference +0.039
-  improves at least one KPI (1168 of 1168 prefixes)
+  predicted to improve at least one KPI (1168 of 1168 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.761   predicted    0.751   difference +0.010
+    outcome gain: with - without recommendation                simulated    0.165   predicted    0.139   difference +0.026
     remaining time, days: mean over the runs / predicted       simulated   13.427   predicted   14.371   difference -0.943
     time reduction, days: baseline - with recommendation       simulated    3.835   predicted    2.949   difference +0.886
     time won: share of run pairs shorter / P(shorter)          simulated    0.584   predicted    0.554   difference +0.030
-  good points (1058 of 1168 prefixes)
+  predicted good points (1058 of 1168 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.795   predicted    0.782   difference +0.013
+    outcome gain: with - without recommendation                simulated    0.212   predicted    0.186   difference +0.026
     remaining time, days: mean over the runs / predicted       simulated   13.700   predicted   14.996   difference -1.296
     time reduction, days: baseline - with recommendation       simulated    4.213   predicted    3.039   difference +1.173
     time won: share of run pairs shorter / P(shorter)          simulated    0.593   predicted    0.553   difference +0.040
+
+5. Per prefix (a prefix counts once; confirmed = at least one point predicted AND simulated yes)
+                 predicted yes    simulated yes    confirmed   precision   recall
+   outcome        1136 / 1168     921 / 1168         904       79.6%    98.2%
+   time           1163 / 1168     957 / 1168         950       81.7%    99.3%
+   both           1096 / 1168     751 / 1168         730       66.6%    97.2%
+   any            1168 / 1168    1097 / 1168        1097       93.9%   100.0%
 
 SUMMARY
 1-2. Is the predicted improvement seen in the simulation too? (all points)
@@ -298,19 +340,22 @@ SUMMARY
    both           1231 ( 86%)      64%         16%                   +48
    any            1436 (100%)      90%        nan%                  +nan
 
-3. Good points (x = 5, y = 10)
-   1171 good points (82%), in 1058 of 1168 prefixes (91%); good in the simulation too: 80%
+3. Good points (x = 5, y = 5)
+   1171 good points (82%), in 1058 of 1168 prefixes (91%); good in the simulation too: 75%
 
 4. Expected value with the recommendation (formula E_p{E_r[...]})
-   outcome: share of positive runs / predicted probability; time: remaining time in days;
+   outcome: share of positive runs / predicted probability; outcome gain: with - without;
+   time: remaining time in days;
    time reduction: baseline - with recommendation, days (positive = shorter);
    time won: share of the (recommendation, baseline) run pairs with the recommendation shorter /
    predicted P(time with < without) -- 0.5 = no effect
-   columns: the points that the prediction judges as improving the outcome / the time / both /
-   at least one KPI, and the good points
+   columns: the points that the prediction says improve the outcome / the time / both /
+   at least one KPI, and the predicted good points
                                outcome      time      both       any      good
    outcome      simulated        0.800     0.746     0.795     0.761     0.795
                 predicted        0.789     0.738     0.785     0.751     0.782
+   outcome gain simulated        0.203     0.151     0.205     0.165     0.212
+                predicted        0.175     0.127     0.180     0.139     0.186
    time, days   simulated        13.25     13.39     13.47     13.43     13.70
                 predicted        14.43     14.36     14.73     14.37     15.00
    reduction    simulated         3.92      3.90      4.12      3.84      4.21
@@ -357,42 +402,54 @@ bpi17_after  (2345 recommended points, 1799 prefixes)
     predicted yes                     1876            465
     predicted no                         2              2
 
-3. Good points (one KPI improved by >= 5 -- pp / % -- the other worsened by <= 10)
+3. Good points (one KPI improved by >= 5 -- pp / % -- the other worsened by <= 5)
   good
-    predicted good :  1374 of 2345 points (58.6%)
-    of these, simulated good too:  1095 (79.7%)  -- 46.7% of all points
-    reference -- predicted NOT good (971 points), simulated good anyway:   148 (15.2%)  => yes - no = +64.5 pp (0 = the model's yes/no says nothing)
+    predicted good :  1347 of 2345 points (57.4%)
+    of these, simulated good too:  1021 (75.8%)  -- 43.5% of all points
+    reference -- predicted NOT good (998 points), simulated good anyway:   120 (12.0%)  => yes - no = +63.8 pp (0 = the model's yes/no says nothing)
                               simulated yes   simulated no
-    predicted yes                     1095            279
-    predicted no                       148            823
+    predicted yes                     1021            326
+    predicted no                       120            878
 
 4. E_p{ E_r[ (sum_i S_i) / n_sim ] } with the recommendation -- simulation vs prediction,
-   on the points that the prediction judges as improving / good (the ones of the tables of sections 1-3)
-  improves the outcome (1784 of 1799 prefixes)
+   on the points that the PREDICTION says improve / are good (the predicted yes of sections 1-3)
+  predicted to improve the outcome (1784 of 1799 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.788   predicted    0.767   difference +0.021
+    outcome gain: with - without recommendation                simulated    0.168   predicted    0.126   difference +0.042
     remaining time, days: mean over the runs / predicted       simulated   14.371   predicted   15.314   difference -0.942
     time reduction, days: baseline - with recommendation       simulated    3.026   predicted    0.689   difference +2.337
     time won: share of run pairs shorter / P(shorter)          simulated    0.573   predicted    0.505   difference +0.068
-  improves the time (1751 of 1799 prefixes)
+  predicted to improve the time (1751 of 1799 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.652   predicted    0.638   difference +0.014
+    outcome gain: with - without recommendation                simulated    0.037   predicted    0.001   difference +0.035
     remaining time, days: mean over the runs / predicted       simulated   14.331   predicted   15.314   difference -0.982
     time reduction, days: baseline - with recommendation       simulated    3.242   predicted    0.943   difference +2.299
     time won: share of run pairs shorter / P(shorter)          simulated    0.586   predicted    0.516   difference +0.070
-  improves both KPIs (1656 of 1799 prefixes)
+  predicted to improve both KPIs (1656 of 1799 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.786   predicted    0.760   difference +0.027
+    outcome gain: with - without recommendation                simulated    0.180   predicted    0.131   difference +0.049
     remaining time, days: mean over the runs / predicted       simulated   14.762   predicted   15.948   difference -1.186
     time reduction, days: baseline - with recommendation       simulated    3.322   predicted    0.771   difference +2.551
     time won: share of run pairs shorter / P(shorter)          simulated    0.583   predicted    0.507   difference +0.077
-  improves at least one KPI (1796 of 1799 prefixes)
+  predicted to improve at least one KPI (1796 of 1799 prefixes)
     outcome: share of positive runs / predicted probability    simulated    0.676   predicted    0.663   difference +0.012
+    outcome gain: with - without recommendation                simulated    0.055   predicted    0.022   difference +0.033
     remaining time, days: mean over the runs / predicted       simulated   14.344   predicted   15.140   difference -0.796
     time reduction, days: baseline - with recommendation       simulated    3.058   predicted    0.882   difference +2.177
     time won: share of run pairs shorter / P(shorter)          simulated    0.579   predicted    0.514   difference +0.065
-  good points (1374 of 1799 prefixes)
-    outcome: share of positive runs / predicted probability    simulated    0.780   predicted    0.739   difference +0.041
-    remaining time, days: mean over the runs / predicted       simulated   16.161   predicted   18.045   difference -1.885
-    time reduction, days: baseline - with recommendation       simulated    4.076   predicted    0.915   difference +3.162
-    time won: share of run pairs shorter / P(shorter)          simulated    0.606   predicted    0.508   difference +0.098
+  predicted good points (1347 of 1799 prefixes)
+    outcome: share of positive runs / predicted probability    simulated    0.780   predicted    0.736   difference +0.043
+    outcome gain: with - without recommendation                simulated    0.229   predicted    0.155   difference +0.074
+    remaining time, days: mean over the runs / predicted       simulated   16.303   predicted   18.228   difference -1.925
+    time reduction, days: baseline - with recommendation       simulated    4.175   predicted    0.943   difference +3.232
+    time won: share of run pairs shorter / P(shorter)          simulated    0.609   predicted    0.508   difference +0.101
+
+5. Per prefix (a prefix counts once; confirmed = at least one point predicted AND simulated yes)
+                 predicted yes    simulated yes    confirmed   precision   recall
+   outcome        1784 / 1799    1240 / 1799        1235       69.2%    99.6%
+   time           1751 / 1799    1410 / 1799        1380       78.8%    97.9%
+   both           1656 / 1799     959 / 1799         934       56.4%    97.4%
+   any            1796 / 1799    1645 / 1799        1644       91.5%    99.9%
 
 SUMMARY
 1-2. Is the predicted improvement seen in the simulation too? (all points)
@@ -403,130 +460,28 @@ SUMMARY
    both           1656 ( 71%)      56%          4%                   +53
    any            2341 (100%)      80%         50%                   +30
 
-3. Good points (x = 5, y = 10)
-   1374 good points (59%), in 1374 of 1799 prefixes (76%); good in the simulation too: 80%
+3. Good points (x = 5, y = 5)
+   1347 good points (57%), in 1347 of 1799 prefixes (75%); good in the simulation too: 76%
 
 4. Expected value with the recommendation (formula E_p{E_r[...]})
-   outcome: share of positive runs / predicted probability; time: remaining time in days;
+   outcome: share of positive runs / predicted probability; outcome gain: with - without;
+   time: remaining time in days;
    time reduction: baseline - with recommendation, days (positive = shorter);
    time won: share of the (recommendation, baseline) run pairs with the recommendation shorter /
    predicted P(time with < without) -- 0.5 = no effect
-   columns: the points that the prediction judges as improving the outcome / the time / both /
-   at least one KPI, and the good points
+   columns: the points that the prediction says improve the outcome / the time / both /
+   at least one KPI, and the predicted good points
                                outcome      time      both       any      good
    outcome      simulated        0.788     0.652     0.786     0.676     0.780
-                predicted        0.767     0.638     0.760     0.663     0.739
-   time, days   simulated        14.37     14.33     14.76     14.34     16.16
-                predicted        15.31     15.31     15.95     15.14     18.05
-   reduction    simulated         3.03      3.24      3.32      3.06      4.08
-                predicted         0.69      0.94      0.77      0.88      0.91
-   time won     simulated        0.573     0.586     0.583     0.579     0.606
+                predicted        0.767     0.638     0.760     0.663     0.736
+   outcome gain simulated        0.168     0.037     0.180     0.055     0.229
+                predicted        0.126     0.001     0.131     0.022     0.155
+   time, days   simulated        14.37     14.33     14.76     14.34     16.30
+                predicted        15.31     15.31     15.95     15.14     18.23
+   reduction    simulated         3.03      3.24      3.32      3.06      4.17
+                predicted         0.69      0.94      0.77      0.88      0.94
+   time won     simulated        0.573     0.586     0.583     0.579     0.609
                 predicted        0.505     0.516     0.507     0.514     0.508
-   prefixes covered                99%       97%       92%      100%       76%
-
---------------------------------------------------------------------------------------------------------------
-
-BPI12_sim  (924 recommended points, 623 prefixes)
-
-1. Per KPI
-  outcome (probability of a positive outcome)
-    predicted improves :   781 of 924 points (84.5%)
-    of these, simulated improves too:   619 (79.3%)  -- 67.0% of all points
-    reference -- predicted NOT improves (143 points), simulated improves anyway:    11 (7.7%)  => yes - no = +71.6 pp (0 = the model's yes/no says nothing)
-                              simulated yes   simulated no
-    predicted yes                      619            162
-    predicted no                        11            132
-
-  remaining time
-    predicted improves :   726 of 924 points (78.6%)
-    of these, simulated improves too:   557 (76.7%)  -- 60.3% of all points
-    reference -- predicted NOT improves (198 points), simulated improves anyway:    15 (7.6%)  => yes - no = +69.1 pp (0 = the model's yes/no says nothing)
-                              simulated yes   simulated no
-    predicted yes                      557            169
-    predicted no                        15            183
-
-2. Both KPIs, at least one KPI
-  improves outcome AND remaining time
-    predicted improves :   597 of 924 points (64.6%)
-    of these, simulated improves too:   376 (63.0%)  -- 40.7% of all points
-    reference -- predicted NOT improves (327 points), simulated improves anyway:    19 (5.8%)  => yes - no = +57.2 pp (0 = the model's yes/no says nothing)
-                              simulated yes   simulated no
-    predicted yes                      376            221
-    predicted no                        19            308
-
-  improves outcome OR remaining time (at least one)
-    predicted improves :   910 of 924 points (98.5%)
-    of these, simulated improves too:   802 (88.1%)  -- 86.8% of all points
-    reference -- predicted NOT improves (14 points), simulated improves anyway:     5 (35.7%)  => yes - no = +52.4 pp (0 = the model's yes/no says nothing)
-                              simulated yes   simulated no
-    predicted yes                      802            108
-    predicted no                         5              9
-
-3. Good points (one KPI improved by >= 5 -- pp / % -- the other worsened by <= 10)
-  good
-    predicted good :   601 of 924 points (65.0%)
-    of these, simulated good too:   481 (80.0%)  -- 52.1% of all points
-    reference -- predicted NOT good (323 points), simulated good anyway:    30 (9.3%)  => yes - no = +70.7 pp (0 = the model's yes/no says nothing)
-                              simulated yes   simulated no
-    predicted yes                      481            120
-    predicted no                        30            293
-
-4. E_p{ E_r[ (sum_i S_i) / n_sim ] } with the recommendation -- simulation vs prediction,
-   on the points that the prediction judges as improving / good (the ones of the tables of sections 1-3)
-  improves the outcome (600 of 623 prefixes)
-    outcome: share of positive runs / predicted probability    simulated    0.736   predicted    0.741   difference -0.005
-    remaining time, days: mean over the runs / predicted       simulated   14.316   predicted   14.724   difference -0.408
-    time reduction, days: baseline - with recommendation       simulated    1.539   predicted    1.119   difference +0.419
-    time won: share of run pairs shorter / P(shorter)          simulated    0.512   predicted    0.509   difference +0.003
-  improves the time (609 of 623 prefixes)
-    outcome: share of positive runs / predicted probability    simulated    0.585   predicted    0.599   difference -0.014
-    remaining time, days: mean over the runs / predicted       simulated   13.553   predicted   14.722   difference -1.169
-    time reduction, days: baseline - with recommendation       simulated    2.683   predicted    1.506   difference +1.177
-    time won: share of run pairs shorter / P(shorter)          simulated    0.566   predicted    0.528   difference +0.038
-  improves both KPIs (491 of 623 prefixes)
-    outcome: share of positive runs / predicted probability    simulated    0.706   predicted    0.721   difference -0.015
-    remaining time, days: mean over the runs / predicted       simulated   15.102   predicted   16.366   difference -1.264
-    time reduction, days: baseline - with recommendation       simulated    3.071   predicted    1.800   difference +1.271
-    time won: share of run pairs shorter / P(shorter)          simulated    0.569   predicted    0.531   difference +0.039
-  improves at least one KPI (623 of 623 prefixes)
-    outcome: share of positive runs / predicted probability    simulated    0.674   predicted    0.682   difference -0.008
-    remaining time, days: mean over the runs / predicted       simulated   14.084   predicted   14.731   difference -0.647
-    time reduction, days: baseline - with recommendation       simulated    1.907   predicted    1.226   difference +0.681
-    time won: share of run pairs shorter / P(shorter)          simulated    0.530   predicted    0.516   difference +0.014
-  good points (493 of 623 prefixes)
-    outcome: share of positive runs / predicted probability    simulated    0.706   predicted    0.722   difference -0.015
-    remaining time, days: mean over the runs / predicted       simulated   15.049   predicted   16.308   difference -1.259
-    time reduction, days: baseline - with recommendation       simulated    3.055   predicted    1.791   difference +1.264
-    time won: share of run pairs shorter / P(shorter)          simulated    0.568   predicted    0.530   difference +0.038
-
-SUMMARY
-1-2. Is the predicted improvement seen in the simulation too? (all points)
-                 predicted        confirmed   if predicted NO,      discrimination
-                 improves         by sim      sim improves anyway   (yes - no)
-   outcome         781 ( 85%)      79%          8%                   +72
-   time            726 ( 79%)      77%          8%                   +69
-   both            597 ( 65%)      63%          6%                   +57
-   any             910 ( 98%)      88%         36%                   +52
-
-3. Good points (x = 5, y = 10)
-   601 good points (65%), in 493 of 623 prefixes (79%); good in the simulation too: 80%
-
-4. Expected value with the recommendation (formula E_p{E_r[...]})
-   outcome: share of positive runs / predicted probability; time: remaining time in days;
-   time reduction: baseline - with recommendation, days (positive = shorter);
-   time won: share of the (recommendation, baseline) run pairs with the recommendation shorter /
-   predicted P(time with < without) -- 0.5 = no effect
-   columns: the points that the prediction judges as improving the outcome / the time / both /
-   at least one KPI, and the good points
-                               outcome      time      both       any      good
-   outcome      simulated        0.736     0.585     0.706     0.674     0.706
-                predicted        0.741     0.599     0.721     0.682     0.722
-   time, days   simulated        14.32     13.55     15.10     14.08     15.05
-                predicted        14.72     14.72     16.37     14.73     16.31
-   reduction    simulated         1.54      2.68      3.07      1.91      3.06
-                predicted         1.12      1.51      1.80      1.23      1.79
-   time won     simulated        0.512     0.566     0.569     0.530     0.568
-                predicted        0.509     0.528     0.531     0.516     0.530
-   prefixes covered                96%       98%       79%      100%       79%
+   prefixes covered                99%       97%       92%      100%       75%
 
 --------------------------------------------------------------------------------------------------------------
